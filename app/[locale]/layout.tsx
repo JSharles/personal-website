@@ -3,8 +3,6 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { Header } from "@/components/header/header";
-import { BottomBar } from "@/components/bottom-bar/bottom-bar";
 import { SITE_URL } from "@/lib/constants";
 
 const OG_LOCALES: Record<string, string> = {
@@ -99,9 +97,7 @@ export default async function LocaleLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <Header />
       {children}
-      <BottomBar />
     </NextIntlClientProvider>
   );
 }

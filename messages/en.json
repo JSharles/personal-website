@@ -98,19 +98,22 @@
         "company": "Stockoss",
         "role": "Full Stack Web & Mobile Developer",
         "period": "December 2023 – February 2025",
-        "description": "Logistics SaaS startup. I worked on the product's three building blocks: the client web platform in Next.js, the API in NestJS and the warehouse mobile app in React Native (v1 and v2: scanning, receiving, inventory). I also built a scraping tool with Puppeteer for the sales team."
+        "description": "Logistics SaaS startup. I worked on the product's three building blocks: the client web platform in Next.js, the API in NestJS and the warehouse mobile app in React Native (v1 and v2: scanning, receiving, inventory). I also built a scraping tool with Puppeteer for the sales team.",
+        "summary": "Logistics SaaS startup: the client web platform in Next.js, the API in NestJS and the warehouse mobile app in React Native (scanning, receiving, inventory)."
       },
       "dgac": {
         "company": "DGAC · Directorate General for Civil Aviation",
         "role": "Full Stack Developer, consultant (Concerto, IT services company) · DGAC assignment",
         "period": "December 2022 – December 2023",
-        "description": "In an R&D context, I handled the front end of three projects for air traffic controllers, including the POC of a tool for managing their workload. I also took over and maintained a Go back end that bridged the React front end and external APIs. I was in contact with the controllers and adjusted the tools based on their feedback."
+        "description": "In an R&D context, I handled the front end of three projects for air traffic controllers, including the POC of a tool for managing their workload. I also took over and maintained a Go back end that bridged the React front end and external APIs. I was in contact with the controllers and adjusted the tools based on their feedback.",
+        "summary": "R&D setting: the front end of three projects for air traffic controllers, including the POC of a workload management tool, and the upkeep of a Go back end."
       },
       "moodoow": {
         "company": "Moodoow",
         "role": "Frontend / Mobile Developer",
         "period": "March 2020 – November 2022",
-        "description": "Early-stage startup. I built 5 web and mobile products as the company pivoted, often alone on the front end and mobile: a white-label app for professional sports clubs, whose front end I led on v2 and v3, and a mobile MVP delivered in 3 months. It was also where I had my first back-end experience: an AWS Lambda service built from scratch and the automatic import of squads from the Opta API."
+        "description": "Early-stage startup. I built 5 web and mobile products as the company pivoted, often alone on the front end and mobile: a white-label app for professional sports clubs, whose front end I led on v2 and v3, and a mobile MVP delivered in 3 months. It was also where I had my first back-end experience: an AWS Lambda service built from scratch and the automatic import of squads from the Opta API.",
+        "summary": "Early-stage startup: 5 web and mobile products across pivots, including a white-label app for professional sports clubs and a mobile MVP shipped in 3 months."
       },
       "ams": {
         "company": "Auto Multi Services (AMS)",
@@ -203,5 +206,83 @@
     "back_to_top": "Back to top",
     "call_tiny": "30-min call",
     "menu": "Menu"
+  },
+  "home": {
+    "nav": {
+      "method": "Method",
+      "experience": "Experience",
+      "about": "About",
+      "contact": "Contact",
+      "close": "Close",
+      "language": "Language"
+    },
+    "hero": {
+      "eyebrow": "Freelance product engineer · full stack",
+      "title_1": "From business chaos",
+      "title_2": "to product clarity.",
+      "text": "I turn your complex business processes into clear, reliable and maintainable web products, from requirements gathering to production."
+    },
+    "proof": {
+      "label": "They trusted me",
+      "stats": [
+        {
+          "value": "6+ years",
+          "label": "of product development, web and mobile"
+        },
+        {
+          "value": "B2B SaaS",
+          "label": "and internal tools, from startups to large companies"
+        },
+        {
+          "value": "Full stack",
+          "label": "React, Next.js, React Native, Node.js, NestJS"
+        },
+        {
+          "value": "3 languages",
+          "label": "French, English, Spanish"
+        }
+      ]
+    },
+    "method": {
+      "kicker": "Method",
+      "title_1": "From a fuzzy need",
+      "title_2": "to a clear product.",
+      "text": "Three steps, always the same: understand before designing, design before building."
+    },
+    "xp": {
+      "kicker": "Experience",
+      "title_1": "Shipped products,",
+      "title_2": "from the field to production.",
+      "text": "Six years building business tools and SaaS products, in startups and large companies alike.",
+      "badge": "Featured case",
+      "case_button": "Read the technical case",
+      "case_link": "Technical case",
+      "ams_tags": "Audit · Scoping · Requirements · Estimate",
+      "drawer_label": "Technical case"
+    },
+    "about": {
+      "kicker": "About",
+      "title_1": "One foot in the business,",
+      "title_2": "the other in the code.",
+      "facts": [
+        {
+          "label": "Based in",
+          "value": "Marseille · remote, travels across France"
+        },
+        {
+          "label": "Beyond the web",
+          "value": "Mobile · UX · Branding"
+        }
+      ],
+      "resume_label": "Resume",
+      "resume_link": "See my full resume"
+    },
+    "contact": {
+      "kicker": "Available for a new project",
+      "title_1": "Tell me",
+      "title_2": "about your business.",
+      "malt": "Contact me on Malt"
+    },
+    "footer": "Freelance product engineer"
   }
 }

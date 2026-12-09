@@ -9,6 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-ibm-plex-mono);
+  --font-display: var(--font-space-grotesk);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -46,41 +47,45 @@
 }
 
 :root {
-  color-scheme: dark;
-  --radius: 0.375rem;
-  --background: #060910;
-  --foreground: #E6EDF5;
-  --card: #0B111B;
-  --card-foreground: #E6EDF5;
-  --popover: #0B111B;
-  --popover-foreground: #E6EDF5;
-  --primary: #7FC8FF;
-  --primary-foreground: #060910;
-  /* Lighter shade of the signature blue, for large display type */
-  --primary-soft: #B8E0FF;
-  --secondary: #111A27;
-  --secondary-foreground: #E6EDF5;
-  --muted: #111A27;
-  --muted-foreground: #8795A8;
+  /* Light theme (2026-12 redesign): warm grey paper with a fine grain,
+     near-black ink, and the pink -> lavender -> a-mate blue gradient
+     carried by the pixel squares only */
+  color-scheme: light;
+  --radius: 0.75rem;
+  --background: #EEECE7;
+  --foreground: #1D1D1F;
+  --card: #F8F7F4;
+  --card-foreground: #1D1D1F;
+  --popover: #F8F7F4;
+  --popover-foreground: #1D1D1F;
+  --primary: #1D1D1F;
+  --primary-foreground: #FFFFFF;
+  --primary-soft: #5E5E63;
+  --secondary: #F8F7F4;
+  --secondary-foreground: #1D1D1F;
+  --muted: #E4E2DC;
+  --muted-foreground: #5E5E63;
   --accent: #7FC8FF;
-  --accent-foreground: #060910;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(127, 200, 255, 0.14);
-  --input: rgba(127, 200, 255, 0.18);
-  --ring: #7FC8FF;
-  --chart-1: #7FC8FF;
-  --chart-2: #4A9BD9;
-  --chart-3: #2B6CA3;
-  --chart-4: #B8E0FF;
-  --chart-5: #1B4570;
-  --sidebar: #0B111B;
-  --sidebar-foreground: #E6EDF5;
-  --sidebar-primary: #7FC8FF;
-  --sidebar-primary-foreground: #060910;
-  --sidebar-accent: #111A27;
-  --sidebar-accent-foreground: #E6EDF5;
-  --sidebar-border: rgba(127, 200, 255, 0.14);
-  --sidebar-ring: #7FC8FF;
+  --accent-foreground: #1D1D1F;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(29, 29, 31, 0.12);
+  --input: rgba(29, 29, 31, 0.18);
+  --ring: #1D1D1F;
+  --chart-1: #F2A3A0;
+  --chart-2: #C9A7E8;
+  --chart-3: #A9B4F4;
+  --chart-4: #7FC8FF;
+  --chart-5: #1D1D1F;
+  --sidebar: #F8F7F4;
+  --sidebar-foreground: #1D1D1F;
+  --sidebar-primary: #1D1D1F;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E4E2DC;
+  --sidebar-accent-foreground: #1D1D1F;
+  --sidebar-border: rgba(29, 29, 31, 0.12);
+  --sidebar-ring: #1D1D1F;
+  /* Paper grain, drawn once as an SVG noise tile */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.11  0 0 0 0 0.1  0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -89,10 +94,12 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+    background-image: var(--grain);
+    overflow-x: hidden;
   }
   html {
     scroll-behavior: smooth;
-    scrollbar-color: rgba(127, 200, 255, 0.35) var(--background);
+    scrollbar-color: rgba(29, 29, 31, 0.3) var(--background);
   }
   ::selection {
     background: var(--primary);

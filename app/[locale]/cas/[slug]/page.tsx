@@ -7,6 +7,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { CASES, getCase } from "@/lib/experience";
 import { SITE_URL } from "@/lib/constants";
+import { SiteHeader } from "@/components/landing/site-header";
+import "@/components/landing/landing.css";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -70,10 +72,14 @@ export default async function CasePage({ params }: { params: Params }) {
   const t = await getTranslations("cases");
 
   return (
-    <main className="min-h-screen bg-background page-x pb-24 pt-32 lg:pt-40">
+    <div className="lp">
+      <div className="relative">
+        <SiteHeader />
+      </div>
+    <main className="min-h-screen page-x pb-24 pt-32 lg:pt-40">
       <article className="mx-auto max-w-[68ch]">
         <header className="border-b border-border pb-10">
-          <h1 className="text-balance text-4xl font-medium leading-[1.05] tracking-[-0.02em] text-foreground md:text-5xl">
+          <h1 className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-foreground md:text-5xl">
             {t(`${slug}.title`)}
           </h1>
           <p className="mt-5 font-mono text-sm text-muted-foreground">{t(`${slug}.subtitle`)}</p>
@@ -97,7 +103,7 @@ export default async function CasePage({ params }: { params: Params }) {
         </p>
 
         <Link
-          href={`/${locale}#projects`}
+          href={`/${locale}#experience`}
           className="group mt-10 inline-flex items-center gap-1.5 text-sm text-foreground underline underline-offset-4 transition-colors hover:text-primary"
         >
           <ArrowLeft
@@ -108,5 +114,6 @@ export default async function CasePage({ params }: { params: Params }) {
         </Link>
       </article>
     </main>
+    </div>
   );
 }

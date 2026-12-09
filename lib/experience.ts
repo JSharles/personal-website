@@ -32,7 +32,8 @@ export type TechnicalCase = {
   stack: string[];
 };
 
-// Rendered top to bottom, in this order
+// Rendered top to bottom, in this order: the first one is the featured case,
+// the others follow most recent first
 export const EXPERIENCES: Experience[] = [
   {
     id: "scaleway",
@@ -49,6 +50,11 @@ export const EXPERIENCES: Experience[] = [
       "Figma",
     ],
     caseSlug: "scaleway-refactorisation",
+  },
+  {
+    id: "ams",
+    initial: "A",
+    stack: [],
   },
   {
     id: "stockoss",
@@ -94,11 +100,6 @@ export const EXPERIENCES: Experience[] = [
       "MongoDB",
     ],
     caseSlug: "moodoow-lambda-opta",
-  },
-  {
-    id: "ams",
-    initial: "A",
-    stack: [],
   },
 ];
 

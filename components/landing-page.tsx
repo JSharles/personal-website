@@ -1,46 +1,25 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { HeroSection } from "@/components/hero-section/hero-section";
-import { AboutSection } from "@/components/about-section/about-section";
-import { ExperienceSection } from "@/components/experience-section/experience-section";
-import { SectionTitle } from "@/components/section-title/section-title";
-import { ChannelList } from "@/components/social-links/social-links";
-import { useTranslations } from "next-intl";
-import { CALENDLY_URL, MALT_URL } from "@/lib/links";
-import { buttonPrimary, buttonSecondary } from "@/lib/button-styles";
+import "./landing/landing.css";
+import { Hero } from "./landing/hero";
+import { Proof } from "./landing/proof";
+import { Method } from "./landing/method";
+import { Experience } from "./landing/experience";
+import { About } from "./landing/about";
+import { Contact } from "./landing/contact";
 
-const LandingPage: React.FC = () => {
-  const t = useTranslations("cta");
-  const tContact = useTranslations("contact");
-
-  return (
-    <main className="min-h-screen bg-background">
-      <HeroSection />
-      <AboutSection />
-      <ExperienceSection />
-
-      <section id="contact" className="page-x pb-16 pt-20">
-        <div>
-          <SectionTitle>{t("title")}</SectionTitle>
-          <p className="max-w-[52ch] text-xl leading-relaxed text-foreground/80">{t("subtitle")}</p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href={MALT_URL} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
-              {tContact("malt")} <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
-              {tContact("call")} <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="mt-20 flex flex-col gap-4 border-t border-border pt-5 md:flex-row md:items-center md:justify-between">
-            <ChannelList />
-            <span className="font-mono text-xs text-muted-foreground">a-mate.tech · Jean-Charles Barq</span>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
-};
+// Hero (the pixel ribbon: fuzzy need -> clear product) -> proof strip ->
+// method -> experience -> about -> contact. Styles in landing/landing.css,
+// all scoped under .lp.
+const LandingPage = () => (
+  <main className="lp">
+    <Hero />
+    <Proof />
+    <Method />
+    <Experience />
+    <About />
+    <Contact />
+  </main>
+);
 
 export default LandingPage;

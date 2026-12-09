@@ -98,19 +98,22 @@
         "company": "Stockoss",
         "role": "Desarrollador Full Stack Web y Móvil",
         "period": "diciembre 2023 – febrero 2025",
-        "description": "Startup SaaS de logística. Trabajé en los tres bloques del producto: la plataforma web para clientes en Next.js, la API en NestJS y la app móvil de almacén en React Native (v1 y v2: escaneo, recepción, inventario). También desarrollé una herramienta de scraping con Puppeteer para el equipo comercial."
+        "description": "Startup SaaS de logística. Trabajé en los tres bloques del producto: la plataforma web para clientes en Next.js, la API en NestJS y la app móvil de almacén en React Native (v1 y v2: escaneo, recepción, inventario). También desarrollé una herramienta de scraping con Puppeteer para el equipo comercial.",
+        "summary": "Startup SaaS de logística: la plataforma web de clientes en Next.js, la API en NestJS y la app móvil de almacén en React Native (escaneo, recepción, inventario)."
       },
       "dgac": {
         "company": "DGAC · Dirección General de Aviación Civil",
         "role": "Desarrollador Full Stack, consultor (Concerto, consultora informática) · misión DGAC",
         "period": "diciembre 2022 – diciembre 2023",
-        "description": "En un contexto de I+D, me encargué del front de tres proyectos para los controladores aéreos, entre ellos la POC de una herramienta de gestión de su carga de trabajo. También retomé y mantuve un back-end en Go que hacía de puente entre el front en React y APIs externas. Estaba en contacto con los controladores y ajustaba las herramientas según sus comentarios."
+        "description": "En un contexto de I+D, me encargué del front de tres proyectos para los controladores aéreos, entre ellos la POC de una herramienta de gestión de su carga de trabajo. También retomé y mantuve un back-end en Go que hacía de puente entre el front en React y APIs externas. Estaba en contacto con los controladores y ajustaba las herramientas según sus comentarios.",
+        "summary": "Contexto de I+D: el front de tres proyectos para controladores aéreos, entre ellos el POC de una herramienta de gestión de su carga de trabajo, y el mantenimiento de un back-end en Go."
       },
       "moodoow": {
         "company": "Moodoow",
         "role": "Desarrollador Frontend / Móvil",
         "period": "marzo 2020 – noviembre 2022",
-        "description": "Startup en fase inicial. Desarrollé 5 productos web y móviles a lo largo de los pivotes, a menudo solo en el front y el móvil: una app de marca blanca para clubes deportivos profesionales, cuyo front dirigí en las v2 y v3, y un MVP móvil entregado en 3 meses. Allí tuve también mi primera experiencia back-end: un servicio AWS Lambda creado desde cero y la importación automática de las plantillas desde la API de Opta."
+        "description": "Startup en fase inicial. Desarrollé 5 productos web y móviles a lo largo de los pivotes, a menudo solo en el front y el móvil: una app de marca blanca para clubes deportivos profesionales, cuyo front dirigí en las v2 y v3, y un MVP móvil entregado en 3 meses. Allí tuve también mi primera experiencia back-end: un servicio AWS Lambda creado desde cero y la importación automática de las plantillas desde la API de Opta.",
+        "summary": "Startup en fase temprana: 5 productos web y móviles a lo largo de los pivotes, entre ellos una app de marca blanca para clubes deportivos profesionales y un MVP móvil entregado en 3 meses."
       },
       "ams": {
         "company": "Auto Multi Services (AMS)",
@@ -203,5 +206,83 @@
     "back_to_top": "Volver arriba",
     "call_tiny": "Llamada 30 min",
     "menu": "Menú"
+  },
+  "home": {
+    "nav": {
+      "method": "Método",
+      "experience": "Experiencia",
+      "about": "Sobre mí",
+      "contact": "Contacto",
+      "close": "Cerrar",
+      "language": "Idioma"
+    },
+    "hero": {
+      "eyebrow": "Product engineer freelance · full stack",
+      "title_1": "Del caos del negocio",
+      "title_2": "a la claridad del producto.",
+      "text": "Convierto sus procesos de negocio complejos en productos web claros, fiables y mantenibles, desde la toma de requisitos hasta la puesta en producción."
+    },
+    "proof": {
+      "label": "Confiaron en mí",
+      "stats": [
+        {
+          "value": "6+ años",
+          "label": "de desarrollo de producto, web y móvil"
+        },
+        {
+          "value": "SaaS B2B",
+          "label": "y herramientas internas, de la startup a la gran empresa"
+        },
+        {
+          "value": "Full stack",
+          "label": "React, Next.js, React Native, Node.js, NestJS"
+        },
+        {
+          "value": "3 idiomas",
+          "label": "francés, inglés, español"
+        }
+      ]
+    },
+    "method": {
+      "kicker": "Método",
+      "title_1": "De una necesidad difusa",
+      "title_2": "a un producto claro.",
+      "text": "Tres etapas, siempre las mismas: entender antes de diseñar, diseñar antes de construir."
+    },
+    "xp": {
+      "kicker": "Experiencia",
+      "title_1": "Productos entregados,",
+      "title_2": "del terreno a producción.",
+      "text": "Seis años construyendo herramientas de negocio y productos SaaS, tanto en startups como en grandes empresas.",
+      "badge": "Caso destacado",
+      "case_button": "Ver el caso técnico",
+      "case_link": "Caso técnico",
+      "ams_tags": "Auditoría · Definición · Requisitos · Presupuesto",
+      "drawer_label": "Caso técnico"
+    },
+    "about": {
+      "kicker": "Sobre mí",
+      "title_1": "Un pie en el negocio,",
+      "title_2": "el otro en el código.",
+      "facts": [
+        {
+          "label": "Ubicación",
+          "value": "Marsella · en remoto, desplazamientos por Francia"
+        },
+        {
+          "label": "Más allá de la web",
+          "value": "Móvil · UX · Branding"
+        }
+      ],
+      "resume_label": "CV",
+      "resume_link": "Ver mi CV completo"
+    },
+    "contact": {
+      "kicker": "Disponible para una nueva misión",
+      "title_1": "Hábleme",
+      "title_2": "de su negocio.",
+      "malt": "Contactarme en Malt"
+    },
+    "footer": "Product engineer freelance"
   }
 }
