@@ -85,18 +85,106 @@
       }
     ]
   },
-  "projects": {
-    "title": "Projets récents",
-    "view_more": "Voir plus de projets",
-    "scaleway_desc": "Responsable technique d'un outil interne centralisant le catalogue matériel, les manuels d'assemblage, les offres commerciales et le suivi des assets dans une interface unique. Architecture feature-based, recueil des besoins, prototypage Figma et implémentation complète.",
-    "stockoss_desc": "Plateforme SaaS pour la gestion logistique et le stockage. Contributions frontend & fullstack.",
-    "dgac_desc": "Application interne pour la gestion du trafic aérien.",
-    "moodoow_desc": "Plateforme d'applications mobiles en marque blanche pour les clubs sportifs, qui alimente des apps comme USM Sapiac pour améliorer l'expérience des supporters.",
-    "qb3_desc": "Projet Web3. Projet de fin de formation pour la certification développeur blockchain d'Alyra.",
-    "amate_desc": "Projet indie hacker / solopreneur",
-    "scaleway_period": "sept. 2025 – avr. 2026",
-    "moodoow_subtitle": "Application sportive en marque blanche",
-    "qb3_subtitle": "Certification blockchain Alyra"
+  "experience": {
+    "title": "expérience",
+    "case_link": "Voir le cas technique",
+    "items": {
+      "scaleway": {
+        "company": "Scaleway",
+        "role": "Développeur Frontend, owner technique · mission freelance",
+        "period": "août 2025 – avril 2026",
+        "description": "Owner technique du front d'un outil interne pour l'équipe hardware, qui réunit le catalogue de composants, les manuels d'assemblage, les offres commerciales et le suivi des assets dans une seule interface. Architecture par feature, prototypes Figma, tests unitaires et d'intégration. On attendait de moi des propositions sur l'UX, ce qui demandait de comprendre le travail des équipes data center."
+      },
+      "stockoss": {
+        "company": "Stockoss",
+        "role": "Développeur Full Stack Web & Mobile",
+        "period": "décembre 2023 – février 2025",
+        "description": "Startup SaaS de logistique. J'ai travaillé sur les trois briques du produit : la plateforme web client en Next.js, l'API en NestJS et l'app mobile d'entrepôt en React Native (v1 et v2 : scan, réception, inventaire). J'ai aussi développé un outil de scraping avec Puppeteer pour l'équipe commerciale."
+      },
+      "dgac": {
+        "company": "DGAC · Direction générale de l'aviation civile",
+        "role": "Développeur Full Stack, consultant (Concerto, ESN) · mission DGAC",
+        "period": "décembre 2022 – décembre 2023",
+        "description": "Dans un contexte R&D, j'ai tenu le front de trois projets pour les contrôleurs aériens, dont le POC d'un outil de gestion de leur charge de travail. J'ai aussi repris et maintenu un back-end en Go qui faisait le pont entre le front React et des API externes. J'étais en contact avec les contrôleurs et j'ajustais les outils selon leurs retours."
+      },
+      "moodoow": {
+        "company": "Moodoow",
+        "role": "Développeur Frontend / Mobile",
+        "period": "mars 2020 – novembre 2022",
+        "description": "Startup early stage. J'ai développé 5 produits web et mobiles au fil des pivots, souvent seul sur le front et le mobile : une app en marque blanche pour des clubs sportifs professionnels, dont j'ai assuré le lead du front sur les v2 et v3, et un MVP mobile livré en 3 mois. J'y ai aussi fait ma première expérience back-end : un service AWS Lambda créé de zéro et l'import automatique des effectifs depuis l'API Opta."
+      },
+      "ams": {
+        "company": "Auto Multi Services (AMS)",
+        "role": "Consultant freelance · audit d'un projet d'automatisation",
+        "period": "juin 2026",
+        "description": "Une journée d'audit sur site dans une PME d'aménagement de véhicules utilitaires, le besoin clarifié par écrit avec le client, puis une proposition chiffrée."
+      }
+    }
+  },
+  "cases": {
+    "back": "Retour à l'expérience",
+    "stockoss-formulaires-serveur": {
+      "title": "Des formulaires générés par le serveur pour une app d'entrepôt",
+      "subtitle": "Stockoss · 2023-2025 · BFF NestJS et React Native",
+      "sections": {
+        "problem": {
+          "heading": "Le problème",
+          "body": "En entrepôt, un opérateur réceptionne une collecte, scanne chaque objet puis le décrit dans l'app mobile : il le range dans une catégorie et renseigne ses caractéristiques. Ces caractéristiques changent selon la catégorie (une chaise demande une matière et une couleur, un vêtement une taille). Le catalogue des catégories vient du back-office existant, sous forme de liste à plat."
+        },
+        "built": {
+          "heading": "Ce que j'ai développé",
+          "body": "Dans le BFF NestJS, le module qui transforme cette liste en arbre de catégories (par exemple « Mobilier / Assises / Chaises ») et expose trois endpoints : l'arbre complet, filtré selon les catégories autorisées pour l'inventaire du client ; une recherche par mot-clé sur le chemin des catégories (« chaise » trouve « Mobilier / Assises / Chaises ») ; et, pour une catégorie, la description de chaque champ du formulaire (type, obligatoire ou non, liste de choix, saisie libre autorisée ou non). L'arbre, gros et rarement modifié, est mis en cache et partagé entre les clients ; seuls les droits du client sont redemandés à chaque requête. J'ai écrit les règles d'obligation des champs et les tests unitaires et e2e du module. Côté mobile, l'écran « Caractéristiques » est généré à partir de la réponse du serveur, sans écran codé en dur par catégorie, et sa validation est construite à partir des champs obligatoires."
+        },
+        "result": {
+          "heading": "Le résultat",
+          "body": "Le BFF porte la logique métier, le mobile affiche ce qu'on lui donne. Ajouter une catégorie ou une caractéristique dans le back-office la fait apparaître dans l'app sans nouvelle version mobile."
+        },
+        "next": {
+          "heading": "Ce que je ferais évoluer",
+          "body": "Le cache est en mémoire et expire au bout de 10 minutes. Avec plusieurs instances, je passerais à un cache partagé (Redis), avec une invalidation déclenchée par le back-office (webhook ou numéro de version de la taxonomie) plutôt qu'une simple expiration."
+        }
+      }
+    },
+    "moodoow-lambda-opta": {
+      "title": "Un service serverless et l'import en cascade d'une API de données sportives",
+      "subtitle": "Moodoow · AWS Lambda et API Opta",
+      "sections": {
+        "context": {
+          "heading": "Le contexte",
+          "body": "Moodoow est une app autour du sport : les fans suivent des équipes et des matchs et réagissent en direct. Le back-end est découpé en petits services AWS Lambda, un par domaine, qui partagent des bibliothèques internes (modèles de données, authentification). C'était ma première expérience back-end, sur un peu plus de deux mois."
+        },
+        "need": {
+          "heading": "Le besoin",
+          "body": "L'app connaissait les équipes, mais pas les personnes qui les composent."
+        },
+        "done": {
+          "heading": "Ce que j'ai fait",
+          "body": "J'ai créé de zéro un service Lambda pour les joueurs, arbitres et entraîneurs (football, rugby, handball) : modèle de données, routes de lecture et routes d'écriture réservées aux admins, configuration Serverless pour les environnements dev, beta et prod. Puis l'import automatique depuis l'API Opta, en cascade : les compétitions en cours, leur calendrier, les équipes engagées sans doublons, l'effectif de chaque équipe, la correspondance entre l'identifiant Opta d'une équipe et son identifiant Moodoow, et enfin la transformation de chaque joueur au format interne. L'import a d'abord tourné en tâche planifiée, puis je l'ai rendu déclenchable à la demande par une route dédiée."
+        },
+        "shows": {
+          "heading": "Ce que ce cas montre",
+          "body": "L'intégration d'un fournisseur de données tiers sur plusieurs niveaux, avec correspondance d'identifiants entre deux systèmes, dans une architecture en microservices avec du code partagé."
+        }
+      }
+    },
+    "scaleway-refactorisation": {
+      "title": "19 modules dupliqués fusionnés en une feature générique",
+      "subtitle": "Scaleway · 2025-2026 · owner technique du front d'un outil interne",
+      "sections": {
+        "context": {
+          "heading": "Le contexte",
+          "body": "L'équipe hardware gérait ses ressources dans plusieurs outils séparés : catalogue de composants, manuels d'assemblage, offres commerciales, suivi des assets physiques. L'outil interne devait les réunir dans une seule interface. J'étais owner technique de son front, en mission freelance."
+        },
+        "done": {
+          "heading": "Ce que j'ai fait",
+          "body": "J'ai livré de petites fonctionnalités en production dès la première semaine, puis une première grosse fonctionnalité, la composition des manuels d'assemblage. En avançant, j'ai proposé et présenté à l'équipe une refactorisation de l'organisation des routes et des dossiers, que j'ai menée : une architecture par feature, chaque domaine métier isolé, avec des composants partagés, et des tests unitaires et d'intégration."
+        },
+        "result": {
+          "heading": "Le résultat",
+          "body": "19 modules dupliqués fusionnés en une seule feature générique, et 20 fichiers de routes ramenés à un seul. Une base plus simple à comprendre pour l'équipe, et des fonctionnalités plus rapides à ajouter grâce aux composants partagés."
+        }
+      }
+    }
   },
   "cta": {
     "title": "parlez-moi de votre métier",

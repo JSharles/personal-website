@@ -6,9 +6,6 @@ export const GITHUB_URL = "https://github.com/JSharles";
 export const EMAIL_URL = "mailto:jeancharlesbarq@gmail.com";
 export const WHATSAPP_URL = "https://wa.me/+33767878027";
 
-export const PORTFOLIO_URL =
-  "https://phrygian-turnover-e78.notion.site/Portfolio-210d5e95fa248082b558cf0eb080341f?source=copy_link";
-
 // One resume per locale; the hero only shows the one matching the page.
 export const RESUME_URLS: Record<string, string> = {
   en: "https://phrygian-turnover-e78.notion.site/Jean-Charles-Barq-216d5e95fa2480f8917bfac82a543be2",
