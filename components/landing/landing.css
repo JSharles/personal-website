@@ -1,7 +1,7 @@
 /* Landing page styles, ported from the approved mockup (December 2026).
  Every rule is scoped under .lp so nothing leaks into the shadcn/ui primitives. */
 /* The shape fills the hero edge to edge and top to bottom, as a wallpaper */
-.lp .hero { position: relative; height: 100vh; min-height: 620px; }
+.lp .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; }
 .lp .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* Menu bar: white pill over the wallpaper, black logo, one black button */
 .lp .bar { position: fixed; top: 20px; left: 0; right: 0; z-index: 10; }
