@@ -83,19 +83,15 @@ export const LogoButton = ({ size = "size-9" }: { size?: string }) => {
   );
 };
 
-// Channels shown as icons in the desktop menu bar. WhatsApp and the call stay
-// in the mobile panel and the closing list; the call and Malt are also the
-// page's two buttons.
-const HEADER_CHANNELS = ["linkedin", "malt_profile", "github", "email"];
-
-// Header menu bar (desktop): the main channels as icons in a pill, each
-// labeled by a tooltip, then the blue a-mate logo (back to top).
+// Header menu bar (desktop): every channel as an icon in a pill, each
+// labeled by a tooltip, then the blue a-mate logo (back to top). The call and
+// WhatsApp stay here on purpose: they are the channels that convert.
 export const SocialLinks = () => {
   const t = useTranslations("contact");
 
   return (
     <div className="flex items-center gap-1 rounded-full border border-border bg-background/80 p-1.5 backdrop-blur-md">
-      {CHANNELS.filter((channel) => HEADER_CHANNELS.includes(channel.key)).map((channel) => (
+      {CHANNELS.map((channel) => (
         <Tooltip key={channel.key}>
           <TooltipTrigger asChild>
             <a
