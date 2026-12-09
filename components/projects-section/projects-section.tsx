@@ -8,12 +8,14 @@ import { PORTFOLIO_URL } from "@/lib/links";
 
 type Project = {
   title: string;
+  // Translated subtitle (messages key) or a proper name kept as is
+  subtitleKey?: string;
   subtitle?: string;
   descKey: string;
   tech: string[];
   logo: string;
   link: string;
-  period?: string;
+  periodKey?: string;
   // White logo: needs a dark tile
   darkLogo?: boolean;
   // Wide wordmark: needs a wide tile to stay legible
@@ -41,7 +43,7 @@ export const ProjectsSection = () => {
       ],
       logo: "/images/scaleway-violet-logo.png",
       link: "https://phrygian-turnover-e78.notion.site/Scaleway-35cd5e95fa248078a727ea5deb02d985?source=copy_link",
-      period: "Sept 2025 – Apr 2026",
+      periodKey: "scaleway_period",
     },
     {
       title: "Stockoss",
@@ -69,7 +71,7 @@ export const ProjectsSection = () => {
     },
     {
       title: "Moodoow",
-      subtitle: "White-label sports app",
+      subtitleKey: "moodoow_subtitle",
       descKey: "moodoow_desc",
       tech: [
         "React Native",
@@ -84,7 +86,7 @@ export const ProjectsSection = () => {
     },
     {
       title: "QB3",
-      subtitle: "Alyra blockchain certification",
+      subtitleKey: "qb3_subtitle",
       descKey: "qb3_desc",
       tech: ["Next.js", "Solidity", "Hardhat", "Wagmi", "RainbowKit"],
       logo: "/images/qb3-logo-inline.png",
@@ -101,9 +103,13 @@ export const ProjectsSection = () => {
 
   const [featured, ...rest] = projects;
 
+  const subtitleOf = (project: Project) =>
+    project.subtitleKey ? t(project.subtitleKey as keyof typeof t) : project.subtitle;
+
+  // Logo tiles share one radius with the rest of the page
   const logoTile = (project: Project, size: "sm" | "lg") => (
     <div
-      className={`relative flex-shrink-0 ${
+      className={`relative flex-shrink-0 rounded-sm ${
         size === "lg" ? "h-20 w-20 p-3" : project.wideLogo ? "h-10 w-24 px-2 py-1.5" : "h-10 w-10 p-1.5"
       } ${project.darkLogo ? "bg-secondary" : "bg-foreground"}`}
     >
@@ -120,8 +126,8 @@ export const ProjectsSection = () => {
   );
 
   return (
-    <section id="projects" className="scroll-mt-8 px-6 py-24 lg:px-12">
-      <div className="mx-auto max-w-6xl">
+    <section id="projects" className="scroll-mt-8 page-x py-20">
+      <div>
         <SectionTitle>{t("title")}</SectionTitle>
 
         {/* Featured case */}
@@ -129,18 +135,20 @@ export const ProjectsSection = () => {
           href={featured.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="group mb-16 block rounded-md border border-border bg-card transition-colors duration-300 hover:border-primary/50"
+          className="group mb-16 block rounded-md border border-border bg-card transition-colors duration-200 hover:border-primary/50"
         >
           <div className="grid gap-8 p-6 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12 md:p-10">
             {logoTile(featured, "lg")}
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-                <h3 className="text-4xl font-bold tracking-[-0.035em] text-foreground transition-colors group-hover:text-primary md:text-5xl">
+                <h3 className="text-4xl font-medium tracking-[-0.02em] text-foreground transition-colors group-hover:text-primary md:text-5xl">
                   {featured.title}
                 </h3>
-                <p className="font-mono text-sm text-primary">
-                  {featured.period}
-                </p>
+                {featured.periodKey && (
+                  <p className="font-mono text-sm text-muted-foreground">
+                    {t(featured.periodKey as keyof typeof t)}
+                  </p>
+                )}
               </div>
               <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-foreground/80">
                 {t(featured.descKey as keyof typeof t)}
@@ -162,18 +170,18 @@ export const ProjectsSection = () => {
                 rel="noopener noreferrer"
                 className="group -mx-3 grid gap-4 px-3 py-6 transition-colors duration-200 hover:bg-card md:-mx-4 md:grid-cols-[2.5rem_minmax(0,4fr)_minmax(0,5fr)_auto] md:items-start md:gap-8 md:px-4"
               >
-                <span className="font-mono text-sm text-primary">
+                <span className="font-mono text-sm text-muted-foreground">
                   0{index + 2}
                 </span>
                 <div className="flex flex-col items-start gap-3 md:grid md:grid-cols-[6rem_minmax(0,1fr)] md:gap-4">
                   {logoTile(project, "sm")}
                   <div>
-                    <h3 className="text-xl font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
+                    <h3 className="text-xl font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
                       {project.title}
                     </h3>
-                    {project.subtitle && (
+                    {subtitleOf(project) && (
                       <p className="mt-0.5 text-sm text-muted-foreground">
-                        {project.subtitle}
+                        {subtitleOf(project)}
                       </p>
                     )}
                   </div>
@@ -187,7 +195,7 @@ export const ProjectsSection = () => {
                   </p>
                 </div>
                 <ArrowUpRight
-                  className="hidden size-5 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary md:block"
+                  className="hidden size-5 text-muted-foreground transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary md:block"
                   aria-hidden="true"
                 />
               </a>
@@ -199,7 +207,7 @@ export const ProjectsSection = () => {
           href={PORTFOLIO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-10 inline-flex items-center gap-1.5 font-mono text-sm lowercase text-foreground underline underline-offset-4 transition-colors hover:text-primary"
+          className="mt-10 inline-flex items-center gap-1.5 text-sm text-foreground underline underline-offset-4 transition-colors hover:text-primary"
         >
           {t("view_more")} <ArrowUpRight className="size-3.5" aria-hidden="true" />
         </a>

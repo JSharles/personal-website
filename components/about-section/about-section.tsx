@@ -12,8 +12,8 @@ export const AboutSection = () => {
   const facts = t.raw("facts") as Fact[];
 
   return (
-    <section className="px-6 py-20 md:px-12">
-      <div className="mx-auto max-w-6xl">
+    <section className="page-x py-20">
+      <div>
         <SectionTitle>{t("title")}</SectionTitle>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <div>
@@ -30,9 +30,9 @@ export const AboutSection = () => {
             {facts.map((fact) => (
               <div
                 key={fact.label}
-                className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-border py-3.5"
+                className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-border py-4"
               >
-                <dt className="pt-0.5 font-mono text-xs lowercase text-primary">{fact.label}</dt>
+                <dt className="text-sm text-muted-foreground">{fact.label}</dt>
                 <dd className="leading-snug text-foreground">{fact.value}</dd>
               </div>
             ))}

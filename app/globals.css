@@ -109,3 +109,23 @@
     scroll-behavior: auto;
   }
 }
+
+/* One page column for every block, header included: 24px gutters on phones,
+   48px from `md`, and from `lg` the content is capped at 80rem and centered.
+   Percentages resolve against the viewport width (the containing block of
+   the sections and of the fixed header). */
+@layer components {
+  .page-x {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 48rem) {
+    .page-x {
+      padding-inline: 3rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .page-x {
+      padding-inline: max(3rem, calc((100% - 80rem) / 2));
+    }
+  }
+}

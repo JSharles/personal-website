@@ -37,7 +37,7 @@ export const LocaleSwitcher = () => {
             aria-label={LANGUAGE_NAMES[l]}
             aria-current={locale === l ? "true" : undefined}
             lang={l}
-            className={`inline-flex h-9 min-w-9 items-center justify-center rounded-full px-2 text-xs font-medium uppercase tracking-widest transition-colors ${
+            className={`inline-flex h-9 min-w-9 items-center justify-center rounded-full px-2 text-xs font-medium uppercase transition-colors ${
               locale === l ? "text-primary" : "text-muted-foreground hover:text-foreground"
             }`}
           >

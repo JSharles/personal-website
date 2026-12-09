@@ -43,7 +43,7 @@
     "items": [
       {
         "question": "¿Qué problema resolvemos?",
-        "note": "El producto empieza por el negocio, no por el código.",
+        "note": "El producto empieza por el negocio, no por el código",
         "highlights": [
           "Recogida de necesidades",
           "Entrevistas con usuarios"
@@ -56,7 +56,7 @@
       },
       {
         "question": "¿Cómo debe ser?",
-        "note": "Prototipar antes de construir.",
+        "note": "Prototipar antes de construir",
         "highlights": [
           "Prototipado en Figma",
           "Recorridos de usuario"
@@ -70,7 +70,7 @@
       },
       {
         "question": "¿Aguantará con el tiempo?",
-        "note": "Entregar, medir, iterar.",
+        "note": "Entregar, medir, iterar",
         "highlights": [
           "Desarrollo Full Stack",
           "Tests"
@@ -93,7 +93,10 @@
     "dgac_desc": "Aplicación interna para la gestión del tráfico aéreo.",
     "moodoow_desc": "Plataforma de aplicaciones móviles white-label para clubes deportivos, que impulsa apps como USM Sapiac para mejorar la experiencia de los aficionados.",
     "qb3_desc": "Proyecto Web3. Proyecto final para la certificación de desarrollador blockchain de Alyra.",
-    "amate_desc": "Proyecto indie hacker / solopreneur"
+    "amate_desc": "Proyecto indie hacker / solopreneur",
+    "scaleway_period": "sept. 2025 – abr. 2026",
+    "moodoow_subtitle": "App deportiva de marca blanca",
+    "qb3_subtitle": "Certificación blockchain de Alyra"
   },
   "cta": {
     "title": "háblame de tu negocio",
@@ -111,7 +114,7 @@
     "email": "Correo",
     "whatsapp": "WhatsApp",
     "back_to_top": "Volver arriba",
-    "call_tiny": "llamada 30 min",
+    "call_tiny": "Llamada 30 min",
     "menu": "Menú"
   }
 }

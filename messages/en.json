@@ -43,7 +43,7 @@
     "items": [
       {
         "question": "What problem are we solving?",
-        "note": "The product starts with the business, not the code.",
+        "note": "The product starts with the business, not the code",
         "highlights": [
           "Requirements gathering",
           "User interviews"
@@ -56,7 +56,7 @@
       },
       {
         "question": "What should it look like?",
-        "note": "Prototype before you build.",
+        "note": "Prototype before you build",
         "highlights": [
           "Figma prototyping",
           "User journeys"
@@ -70,7 +70,7 @@
       },
       {
         "question": "Will it hold up over time?",
-        "note": "Ship, measure, iterate.",
+        "note": "Ship, measure, iterate",
         "highlights": [
           "Full Stack development",
           "Testing"
@@ -87,13 +87,16 @@
   },
   "projects": {
     "title": "Recent Projects",
-    "view_more": "View More Projects",
+    "view_more": "View more projects",
     "scaleway_desc": "Technical owner of an internal tool centralizing hardware catalog, assembly manuals, commercial offers and asset tracking into a single interface. Feature-based architecture, requirements gathering, Figma prototyping and full implementation.",
     "stockoss_desc": "SaaS platform for logistics and storage management. Frontend & Fullstack contributions.",
     "dgac_desc": "Internal application for Air Traffic Management.",
     "moodoow_desc": "White-label mobile app platform for sports clubs, powering apps like USM Sapiac to improve the fan experience.",
     "qb3_desc": "Web3 project. Final capstone for Alyra's blockchain developer certification.",
-    "amate_desc": "Indie hacker / solopreneur project"
+    "amate_desc": "Indie hacker / solopreneur project",
+    "scaleway_period": "Sept 2025 – Apr 2026",
+    "moodoow_subtitle": "White-label sports app",
+    "qb3_subtitle": "Alyra blockchain certification"
   },
   "cta": {
     "title": "tell me about your business",

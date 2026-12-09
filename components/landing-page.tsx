@@ -22,8 +22,8 @@ const LandingPage: React.FC = () => {
       <ServicesSection />
       <ProjectsSection />
 
-      <section id="contact" className="px-6 pb-16 pt-20 md:px-12 lg:pt-24">
-        <div className="mx-auto max-w-6xl">
+      <section id="contact" className="page-x pb-16 pt-20">
+        <div>
           <SectionTitle>{t("title")}</SectionTitle>
           <p className="max-w-[52ch] text-xl leading-relaxed text-foreground/80">{t("subtitle")}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">

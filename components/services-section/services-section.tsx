@@ -20,8 +20,8 @@ export const ServicesSection = () => {
   const items = t.raw("items") as ServiceStep[];
 
   return (
-    <section className="py-20 px-6 md:px-12">
-      <div className="max-w-6xl mx-auto">
+    <section className="page-x py-20">
+      <div>
         <SectionTitle>{t("title")}</SectionTitle>
 
         <div className="flex flex-col gap-4">
@@ -30,21 +30,21 @@ export const ServicesSection = () => {
               key={index}
               className="grid md:grid-cols-[220px_minmax(0,1fr)] gap-3 md:gap-4"
             >
-              <div className="flex md:flex-col md:justify-center md:items-center gap-3 md:gap-2 rounded-md md:border md:border-border md:bg-card md:p-6 font-mono text-primary">
-                <span className="text-sm text-primary/70">[0{index + 1}]</span>
-                <span className="text-sm font-medium uppercase tracking-[0.2em] md:text-center">
+              <div className="flex md:flex-col md:justify-center md:items-center gap-3 md:gap-2 rounded-md md:border md:border-border md:bg-card md:p-6 font-mono">
+                <span className="text-sm text-primary">[0{index + 1}]</span>
+                <span className="text-sm text-foreground md:text-center">
                   {labels[index]}
                 </span>
               </div>
 
-              <div className="rounded-md border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/50">
-                <h3 className="text-xl font-semibold tracking-tight mb-1">{item.question}</h3>
-                <p className="text-sm italic text-muted-foreground mb-5">{item.note}</p>
+              <div className="rounded-md border border-border bg-card p-6">
+                <h3 className="mb-1 text-xl font-medium">{item.question}</h3>
+                <p className="mb-5 text-sm text-muted-foreground">{item.note}</p>
                 <div className="flex flex-wrap gap-2">
                   {item.highlights.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-sm border border-primary/40 bg-primary/10 px-2.5 py-1 text-sm text-primary"
+                      className="rounded-sm border border-foreground/20 px-2.5 py-1 text-sm text-foreground"
                     >
                       {tag}
                     </span>

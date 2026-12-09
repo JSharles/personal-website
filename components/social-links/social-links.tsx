@@ -83,14 +83,19 @@ export const LogoButton = ({ size = "size-9" }: { size?: string }) => {
   );
 };
 
-// Header menu bar (desktop): every channel as an icon in a pill, each
+// Channels shown as icons in the desktop menu bar. WhatsApp and the call stay
+// in the mobile panel and the closing list; the call and Malt are also the
+// page's two buttons.
+const HEADER_CHANNELS = ["linkedin", "malt_profile", "github", "email"];
+
+// Header menu bar (desktop): the main channels as icons in a pill, each
 // labeled by a tooltip, then the blue a-mate logo (back to top).
 export const SocialLinks = () => {
   const t = useTranslations("contact");
 
   return (
     <div className="flex items-center gap-1 rounded-full border border-border bg-background/80 p-1.5 backdrop-blur-md">
-      {CHANNELS.map((channel) => (
+      {CHANNELS.filter((channel) => HEADER_CHANNELS.includes(channel.key)).map((channel) => (
         <Tooltip key={channel.key}>
           <TooltipTrigger asChild>
             <a
@@ -141,7 +146,7 @@ export const MobileMenu = () => {
                   {...externalProps(channel.href)}
                 >
                   {channel.icon}
-                  <span className="font-mono text-sm lowercase">
+                  <span className="text-sm">
                     {t(channel.key === "call" ? "call_short" : channel.key)}
                   </span>
                   <ArrowUpRight className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
@@ -187,7 +192,7 @@ export const MobileContactBar = () => {
         href={MALT_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex h-14 flex-1 items-center justify-between border-r border-border px-5 font-mono text-sm text-primary-soft"
+        className="flex h-14 flex-1 items-center justify-between border-r border-border px-5 text-sm font-medium text-primary-soft"
       >
         {t("malt")} <ArrowRight className="size-4" aria-hidden="true" />
       </a>
@@ -195,7 +200,7 @@ export const MobileContactBar = () => {
         href={CALENDLY_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex h-14 items-center gap-1.5 px-4 font-mono text-sm lowercase text-foreground"
+        className="flex h-14 items-center gap-1.5 px-4 text-sm font-medium text-foreground"
       >
         {t("call_tiny")} <ArrowUpRight className="size-3.5" aria-hidden="true" />
       </a>
