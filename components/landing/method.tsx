@@ -62,6 +62,9 @@ export const Method = () => {
   const [phase, setPhase] = useState(0);
   const [checked, setChecked] = useState(0);
   const [still, setStill] = useState(false);
+  // bumped on every go(): restarting at step 01 when the stage comes into
+  // view changes no other state, and the timer below must still start
+  const [run, setRun] = useState(0);
   const visible = useRef(false);
   const anim = useRef({ phase: 0, from: 2, t0: 0 });
   const stage = useRef<HTMLDivElement>(null);
@@ -75,6 +78,7 @@ export const Method = () => {
     anim.current = { phase: i, from: anim.current.phase, t0: performance.now() };
     setPhase(i);
     setChecked(0);
+    setRun((n) => n + 1);
   }, []);
 
   useEffect(() => setStill(prefersReducedMotion()), []);
@@ -87,7 +91,7 @@ export const Method = () => {
       checked < total ? (checked === 0 ? HOLD : CHECK) : phase === 2 ? LOOP : END,
     );
     return () => window.clearTimeout(id);
-  }, [phase, checked, still, total, go]);
+  }, [phase, checked, still, total, go, run]);
 
   // start from step 01 each time the stage comes into view
   useEffect(() => {
