@@ -3,7 +3,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { HeroSection } from "@/components/hero-section/hero-section";
 import { AboutSection } from "@/components/about-section/about-section";
-import { ServicesSection } from "@/components/services-section/services-section";
 import { ExperienceSection } from "@/components/experience-section/experience-section";
 import { SectionTitle } from "@/components/section-title/section-title";
 import { ChannelList } from "@/components/social-links/social-links";
@@ -19,7 +18,6 @@ const LandingPage: React.FC = () => {
     <main className="min-h-screen bg-background">
       <HeroSection />
       <AboutSection />
-      <ServicesSection />
       <ExperienceSection />
 
       <section id="contact" className="page-x pb-16 pt-20">

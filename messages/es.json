@@ -39,7 +39,6 @@
     ]
   },
   "services": {
-    "title": "Servicios",
     "items": [
       {
         "question": "¿Qué problema resolvemos?",
