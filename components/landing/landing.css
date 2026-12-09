@@ -4,7 +4,7 @@
 .lp .hero { position: relative; height: 100vh; min-height: 620px; }
 .lp .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* Menu bar: white pill over the wallpaper, black logo, one black button */
-.lp .bar { position: absolute; top: 20px; left: 0; right: 0; z-index: 5; }
+.lp .bar { position: fixed; top: 20px; left: 0; right: 0; z-index: 10; }
 .lp .wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; position: relative; }
 .lp .bar nav { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 16px;
       background: #F8F7F4; border: 1px solid rgba(29,29,31,.12); border-radius: 12px; font-family: var(--font-inter), system-ui, sans-serif; }
@@ -221,3 +221,8 @@
   .lp .sheet .panel, .lp .drawer .pane, .lp .step > i { transition: none; }
 }
 .lp .facts dd a { text-decoration: underline; text-underline-offset: 3px; }
+/* The menu bar stays on screen while scrolling: anchors land below it */
+html:has(.lp) { scroll-padding-top: 96px; }
+.lp .bar nav { box-shadow: 0 6px 24px -12px rgba(29,29,31,.18); }
+@media (max-width: 900px) { .lp .bar { top: 12px; } html:has(.lp) { scroll-padding-top: 84px; } }
+.lp .bar { pointer-events: none; } .lp .bar nav { pointer-events: auto; }
