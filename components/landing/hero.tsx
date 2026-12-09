@@ -16,8 +16,8 @@ const BOT: [number, number][] = [[0, 1.01], [.2, 1.01], [.33, .95], [.42, .87], 
 // On a phone the same story is told in the free band between the value
 // proposition and the identity block (fractions of that band): one whole
 // ribbon, rising from bottom left to top right, nothing under the menu bar
-const TOP_M: [number, number][] = [[0, .62], [.25, .55], [.5, .38], [.75, .14], [1, 0]];
-const BOT_M: [number, number][] = [[0, 1], [.3, 1], [.55, .9], [.8, .72], [1, .62]];
+const TOP_M: [number, number][] = [[0, .42], [.25, .36], [.5, .22], [.75, .06], [1, 0]];
+const BOT_M: [number, number][] = [[0, 1.02], [.3, 1.02], [.55, .95], [.8, .8], [1, .7]];
 const curve = (pts: [number, number][], u: number) => {
   for (let i = 1; i < pts.length; i++)
     if (u <= pts[i][0]) {
@@ -69,7 +69,7 @@ const usePixelRibbon = (
       const rnd = seeded(9);
       cells = []; grid = new Map();
       cols = Math.ceil(W / S); rows = Math.floor(H / S);
-      const cb = cv.getBoundingClientRect(), m = 26;
+      const cb = cv.getBoundingClientRect(), m = W < 700 ? 12 : 26;
       zones = cutouts.flatMap((ref) => {
         if (!ref.current) return [];
         const b = ref.current.getBoundingClientRect();
@@ -78,9 +78,9 @@ const usePixelRibbon = (
       const mobile = W < 700;
       // phone: the ribbon lives between the two cut-outs only
       const band = mobile && zones.length === 2
-        ? { r0: Math.ceil(zones[0].y1 / S), r1: Math.floor(zones[1].y0 / S) - 1 }
+        ? { r0: Math.ceil(zones[0].y1 / S), r1: rows - 1 }
         : null;
-      const fall = band ? 24 : 90;
+      const fall = band ? 40 : 90;
       // soft edge around each cut-out: squares thin out over ~90px
       const softOut = (c: number, r: number) => {
         const cx = c * S + S / 2, cy = r * S + S / 2;
