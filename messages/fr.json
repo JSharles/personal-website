@@ -98,22 +98,19 @@
         "company": "Stockoss",
         "role": "Développeur Full Stack Web & Mobile",
         "period": "décembre 2023 – février 2025",
-        "description": "Startup SaaS de logistique. J'ai travaillé sur les trois briques du produit : la plateforme web client en Next.js, l'API en NestJS et l'app mobile d'entrepôt en React Native (v1 et v2 : scan, réception, inventaire). J'ai aussi développé un outil de scraping avec Puppeteer pour l'équipe commerciale.",
-        "summary": "Startup SaaS de logistique : la plateforme web client en Next.js, l'API en NestJS et l'app mobile d'entrepôt en React Native (scan, réception, inventaire)."
+        "description": "Startup SaaS de logistique. J'ai travaillé sur les trois briques du produit : la plateforme web client en Next.js, l'API en NestJS et l'app mobile d'entrepôt en React Native (v1 et v2 : scan, réception, inventaire). J'ai aussi développé un outil de scraping avec Puppeteer pour l'équipe commerciale."
       },
       "dgac": {
         "company": "DGAC · Direction générale de l'aviation civile",
         "role": "Développeur Full Stack, consultant (Concerto, ESN) · mission DGAC",
         "period": "décembre 2022 – décembre 2023",
-        "description": "Dans un contexte R&D, j'ai tenu le front de trois projets pour les contrôleurs aériens, dont le POC d'un outil de gestion de leur charge de travail. J'ai aussi repris et maintenu un back-end en Go qui faisait le pont entre le front React et des API externes. J'étais en contact avec les contrôleurs et j'ajustais les outils selon leurs retours.",
-        "summary": "Contexte R&D : le front de trois projets pour les contrôleurs aériens, dont le POC d'un outil de gestion de leur charge de travail, et la maintenance d'un back-end en Go."
+        "description": "Dans un contexte R&D, j'ai tenu le front de trois projets pour les contrôleurs aériens, dont le POC d'un outil de gestion de leur charge de travail. J'ai aussi repris et maintenu un back-end en Go qui faisait le pont entre le front React et des API externes. J'étais en contact avec les contrôleurs et j'ajustais les outils selon leurs retours."
       },
       "moodoow": {
         "company": "Moodoow",
         "role": "Développeur Frontend / Mobile",
         "period": "mars 2020 – novembre 2022",
-        "description": "Startup early stage. J'ai développé 5 produits web et mobiles au fil des pivots, souvent seul sur le front et le mobile : une app en marque blanche pour des clubs sportifs professionnels, dont j'ai assuré le lead du front sur les v2 et v3, et un MVP mobile livré en 3 mois. J'y ai aussi fait ma première expérience back-end : un service AWS Lambda créé de zéro et l'import automatique des effectifs depuis l'API Opta.",
-        "summary": "Startup early stage : 5 produits web et mobiles au fil des pivots, dont une app en marque blanche pour des clubs sportifs professionnels et un MVP mobile livré en 3 mois."
+        "description": "Startup early stage. J'ai développé 5 produits web et mobiles au fil des pivots, souvent seul sur le front et le mobile : une app en marque blanche pour des clubs sportifs professionnels, dont j'ai assuré le lead du front sur les v2 et v3, et un MVP mobile livré en 3 mois. J'y ai aussi fait ma première expérience back-end : un service AWS Lambda créé de zéro et l'import automatique des effectifs depuis l'API Opta."
       },
       "ams": {
         "company": "Auto Multi Services (AMS)",
@@ -219,7 +216,7 @@
     "hero": {
       "eyebrow": "Product engineer freelance · full stack",
       "title_1": "Du chaos métier",
-      "title_2": "à la clarté produit.",
+      "title_2": "à la clarté produit",
       "text": "Je transforme vos processus métier complexes en produits web clairs, fiables et maintenables, du recueil du besoin à la mise en production."
     },
     "proof": {
@@ -246,13 +243,13 @@
     "method": {
       "kicker": "Méthode",
       "title_1": "Du besoin flou",
-      "title_2": "au produit clair.",
+      "title_2": "au produit clair",
       "text": "Trois temps, toujours les mêmes : comprendre avant de concevoir, concevoir avant de construire."
     },
     "xp": {
       "kicker": "Expérience",
       "title_1": "Des produits livrés,",
-      "title_2": "du terrain à la prod.",
+      "title_2": "du terrain à la prod",
       "text": "Six ans à construire des outils métier et des produits SaaS, en startup comme en grand compte.",
       "badge": "Cas mis en avant",
       "case_button": "Voir le cas technique",
@@ -263,7 +260,7 @@
     "about": {
       "kicker": "À propos",
       "title_1": "Un pied dans le métier,",
-      "title_2": "l'autre dans le code.",
+      "title_2": "l'autre dans le code",
       "facts": [
         {
           "label": "Basé à",
@@ -280,7 +277,7 @@
     "contact": {
       "kicker": "Disponible pour une nouvelle mission",
       "title_1": "Parlez-moi",
-      "title_2": "de votre métier.",
+      "title_2": "de votre métier",
       "malt": "Me contacter sur Malt"
     },
     "footer": "Product engineer freelance"
