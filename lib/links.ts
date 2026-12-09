@@ -3,7 +3,7 @@ export const MALT_URL = "https://www.malt.fr/profile/jeancharlesbarq";
 export const CALENDLY_URL = "https://calendly.com/jeancharlesbarq/30min";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/jeancharlesbarq/";
 export const GITHUB_URL = "https://github.com/JSharles";
-export const EMAIL_URL = "mailto:jeancharlesbarq@gmail.com";
+export const EMAIL_URL = "mailto:jeancharles@a-mate.tech";
 export const WHATSAPP_URL = "https://wa.me/+33767878027";
 
 // One resume per locale; the hero only shows the one matching the page.
