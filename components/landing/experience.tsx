@@ -155,11 +155,10 @@ export const Experience = () => {
                 <p className="when">{item(job.id, "period")}</p>
               </div>
               <div>
-                <p className="desc">{t.has(`items.${job.id}.summary`) ? item(job.id, "summary") : item(job.id, "description")}</p>
+                <p className="desc">{item(job.id, "description")}</p>
                 <p className="stack">{job.stack.length ? job.stack.join(" · ") : tx("ams_tags")}</p>
                 {job.caseSlug && <span className="case">{tx("case_link")} →</span>}
               </div>
-              <span className="arr" aria-hidden="true">{job.caseSlug ? "→" : ""}</span>
             </>
           );
           return (
