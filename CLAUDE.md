@@ -14,9 +14,9 @@ No test suite is configured.
 
 ## Architecture
 
-Single-page portfolio with i18n. Routes: `app/[locale]/page.tsx` → `components/landing-page.tsx`.
+Portfolio with i18n. Routes: `app/[locale]/page.tsx` → `components/landing-page.tsx` (the landing page), and `app/[locale]/cas/[slug]/page.tsx` (one reading page per technical case, same slug in every locale, prerendered, own SEO metadata and hreflang; listed in `app/sitemap.ts`).
 
-**Page assembly** (`components/landing-page.tsx`): `HeroSection` → `AboutSection` → `ServicesSection` → `ProjectsSection` (`id="projects"`, target of the hero's "see my projects" link) → closing section (`id="contact"`, dark like the rest: title, Malt button, call link, text list of channels). There is no skills section: the stack and languages live in the About facts list.
+**Page assembly** (`components/landing-page.tsx`): `HeroSection` → `AboutSection` → `ServicesSection` → `ExperienceSection` (keeps `id="projects"`, target of the hero's "see my projects" link and of the case pages' back link) → closing section (`id="contact"`, dark like the rest: title, Malt button, call link, text list of channels). There is no skills section: the stack and languages live in the About facts list.
 
 **i18n**: `next-intl` v4, locales `en/fr/es`, defaultLocale `en`. Middleware in `middleware.ts` handles locale detection and redirects. Messages in `messages/{locale}.json`. Layout at `app/[locale]/layout.tsx` wraps content with `NextIntlClientProvider`. Root layout (`app/layout.tsx`) uses `getLocale()` from `next-intl/server` to set the `<html lang>` attribute dynamically.
 
@@ -26,7 +26,7 @@ Single-page portfolio with i18n. Routes: `app/[locale]/page.tsx` → `components
 
 **SEO / metadata**: the real metadata comes from `generateMetadata` in `app/[locale]/layout.tsx`, which reads `seo.title` / `seo.description` from the messages and builds the canonical URL, hreflang alternates, OpenGraph and Twitter tags. The same layout injects a JSON-LD `Person` (`jobTitle` = `hero.label`). The static `metadata` in `app/layout.tsx` only supplies `metadataBase`, since its title and description are overridden. `app/sitemap.ts` and `app/robots.ts` use `SITE_URL` from `lib/constants.ts` (`https://www.a-mate.tech`).
 
-**Content data**: the messages contain only translatable text. The project data in `ProjectsSection` (title, tech list, logo, Notion link) is hardcoded in the TSX (optional `subtitle`, `period`, `darkLogo`, `wideLogo` for wide wordmarks; the first project is rendered as the featured case), and only descriptions go through `t()`. The About facts (`about.facts[]`: `label`/`value`) and the contact labels (`contact.*`, shared by hero, CTA, header and bottom bar) are in the messages. CV and portfolio links point to Notion pages, and the "hire me" CTAs point to Malt.
+**Content data**: the messages contain only translatable text. The experience list and the technical cases are structured in `lib/experience.ts` (order, logo or `initial`, `darkLogo`, `wideLogo`, stack, `caseSlug`; for each case its section keys and stack), with every visible string in `experience.items.<id>.*` (company, role, period, description) and `cases.<slug>.*` (title, subtitle, `sections.<key>.heading/body`). These texts were validated word for word by the user in French: copy them as is, translate EN/ES faithfully, never embellish (no "senior", "expert", "lead developer", no added figures), and never use "plateforme" for Scaleway. Case bodies go through `t.rich` and accept a `<code>` tag for inline code. The About facts (`about.facts[]`: `label`/`value`) and the contact labels (`contact.*`, shared by hero, CTA, header and bottom bar) are in the messages. CV links point to Notion pages, and the "hire me" CTAs point to Malt.
 
 **Theming**: single dark theme (brand colors from the a-mate.tech LinkedIn banner). All color tokens are CSS variables in `app/globals.css` under `:root` (with `color-scheme: dark`); there is no `.dark` class and no toggle. Key values: `--background: #060910`, `--foreground: #E6EDF5`, `--card: #0B111B`, signature color `--primary` = `--accent` = `#7FC8FF` (text `#060910` on top), `--muted-foreground: #8795A8`, `--border: rgba(127,200,255,0.14)`. Tailwind v4 maps them via `@theme inline`. Use `text-primary` / `border-primary/xx` for blue, never a hardcoded hex.
 
@@ -34,7 +34,7 @@ Single-page portfolio with i18n. Routes: `app/[locale]/page.tsx` → `components
 
 **Services** (`services-section.tsx`): 3 rows, one per step of the hero (`hero.steps` labels, reused as-is): step label in mono in a card on the left, card on the right with a question, an italic note and tags (`services.items[]`: `question`, `note`, `highlights` shown in blue, `tags` in gray). The user wants this section kept as it is.
 
-**Projects** (`projects-section.tsx`): the first project (Scaleway) is a featured case in a `bg-card` panel; the others form an index of rows between hairlines (number, logo cell, title/subtitle, description + mono stack, arrow), with a `bg-card` hover and the title turning blue. Logos sit on a light tile (`bg-foreground`); `darkLogo` for a white logo, `wideLogo` for a wide wordmark.
+**Experience** (`experience-section.tsx`, replaced the projects section in 2026-12): a chronological list of rows between hairlines, all in the same format (no featured card): logo tile, company, role, dates in blue mono, then description, mono stack and, when a case exists, a "see the technical case" link to `/[locale]/cas/[slug]`. Logos sit on a light tile (`bg-foreground`); `darkLogo` for a white logo, `wideLogo` for a wide wordmark; no logo (AMS) draws the initial in the same tile. **Case pages**: one column at 68ch, title, blue mono subtitle, the sections in order, the mono stack, then the back link. No screenshots, no internal system names or company code on these pages.
 
 **Providers** (`app/providers.tsx`): TanStack `QueryClientProvider`, Radix `TooltipProvider`, Sonner `Toaster`. Add global providers here.
 
@@ -80,16 +80,15 @@ GA4 via `@next/third-parties/google` in `app/layout.tsx`.
 - Accroche : "I help B2B teams turn complex business workflows into clear, reliable and maintainable web products." (inchangée, volontairement — voir section Positioning ci-dessus)
 - Section `AboutSection` ajoutée après le Hero pour le bio/parcours (mobile, UX, branding)
 
-### ✅ Expérience Scaleway — done
-- Ajoutée en première carte dans `ProjectsSection`
-- Logo : `public/images/scaleway-violet-logo.png`
-- Période : Sept 2025 — Apr 2026
+### ✅ Section expérience et cas techniques — done (2026-12)
+- Remplace « projets récents » : Scaleway, Stockoss, DGAC, Moodoow, AMS (QB3, a-mate Sports et le lien « voir plus de projets » supprimés)
+- 3 pages de cas : `scaleway-refactorisation`, `stockoss-formulaires-serveur`, `moodoow-lambda-opta`
 
 ### ✅ Internationalisation (i18n) — FR / EN / ES — done
 - `next-intl` v4, routing `/en` `/fr` `/es`, middleware-based
 - Messages complets dans `messages/{en,fr,es}.json`
-- Traduits : hero, about (dont la liste de faits clés et les langues), services, titre de section et descriptions des projets, CTA, libellés de contact (la section skills a été supprimée en 2026-09)
-- Non traduits (volontairement) : noms des projets, stacks techniques et périodes, écrits en dur dans `ProjectsSection`
+- Traduits : hero, about (dont la liste de faits clés et les langues), services, expérience et cas techniques, CTA, libellés de contact (la section skills a été supprimée en 2026-09)
+- Non traduits (volontairement) : stacks techniques, dans `lib/experience.ts`
 - `<html lang>` dynamique via `getLocale()` dans le root layout
 
 ### Assistant IA (bonus — showcase)

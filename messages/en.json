@@ -85,15 +85,106 @@
       }
     ]
   },
-  "projects": {
-    "title": "Recent Projects",
-    "view_more": "View More Projects",
-    "scaleway_desc": "Technical owner of an internal tool centralizing hardware catalog, assembly manuals, commercial offers and asset tracking into a single interface. Feature-based architecture, requirements gathering, Figma prototyping and full implementation.",
-    "stockoss_desc": "SaaS platform for logistics and storage management. Frontend & Fullstack contributions.",
-    "dgac_desc": "Internal application for Air Traffic Management.",
-    "moodoow_desc": "White-label mobile app platform for sports clubs, powering apps like USM Sapiac to improve the fan experience.",
-    "qb3_desc": "Web3 project. Final capstone for Alyra's blockchain developer certification.",
-    "amate_desc": "Indie hacker / solopreneur project"
+  "experience": {
+    "title": "experience",
+    "case_link": "See the technical case",
+    "items": {
+      "scaleway": {
+        "company": "Scaleway",
+        "role": "Frontend Developer, technical owner · freelance assignment",
+        "period": "August 2025 – April 2026",
+        "description": "Technical owner of the front end of an internal tool for the hardware team, which brings together the component catalog, the assembly manuals, the commercial offers and asset tracking in a single interface. Feature-based architecture, Figma prototypes, unit and integration tests. I was expected to make UX proposals, which required understanding the work of the data center teams."
+      },
+      "stockoss": {
+        "company": "Stockoss",
+        "role": "Full Stack Web & Mobile Developer",
+        "period": "December 2023 – February 2025",
+        "description": "Logistics SaaS startup. I worked on the product's three building blocks: the client web platform in Next.js, the API in NestJS and the warehouse mobile app in React Native (v1 and v2: scanning, receiving, inventory). I also built a scraping tool with Puppeteer for the sales team."
+      },
+      "dgac": {
+        "company": "DGAC · Directorate General for Civil Aviation",
+        "role": "Full Stack Developer, consultant (Concerto, IT services company) · DGAC assignment",
+        "period": "December 2022 – December 2023",
+        "description": "In an R&D context, I handled the front end of three projects for air traffic controllers, including the POC of a tool for managing their workload. I also took over and maintained a Go back end that bridged the React front end and external APIs. I was in contact with the controllers and adjusted the tools based on their feedback."
+      },
+      "moodoow": {
+        "company": "Moodoow",
+        "role": "Frontend / Mobile Developer",
+        "period": "March 2020 – November 2022",
+        "description": "Early-stage startup. I built 5 web and mobile products as the company pivoted, often alone on the front end and mobile: a white-label app for professional sports clubs, whose front end I led on v2 and v3, and a mobile MVP delivered in 3 months. It was also where I had my first back-end experience: an AWS Lambda service built from scratch and the automatic import of squads from the Opta API."
+      },
+      "ams": {
+        "company": "Auto Multi Services (AMS)",
+        "role": "Freelance consultant · audit of an automation project",
+        "period": "June 2026",
+        "description": "A one-day on-site audit at an SME that fits out commercial vehicles, the need clarified in writing with the client, then a costed proposal."
+      }
+    }
+  },
+  "cases": {
+    "back": "Back to experience",
+    "stockoss-formulaires-serveur": {
+      "title": "Server-generated forms for a warehouse app",
+      "subtitle": "Stockoss · 2023-2025 · NestJS BFF and React Native",
+      "sections": {
+        "problem": {
+          "heading": "The problem",
+          "body": "In the warehouse, an operator receives a collection, scans each item and then describes it in the mobile app: they place it in a category and fill in its characteristics. These characteristics change depending on the category (a chair requires a material and a color, a garment a size). The category catalog comes from the existing back office, as a flat list."
+        },
+        "built": {
+          "heading": "What I built",
+          "body": "In the NestJS BFF, the module that turns this list into a category tree (for example “Furniture / Seating / Chairs”) and exposes three endpoints: the full tree, filtered by the categories allowed for the client's inventory; a keyword search on the category path (“chair” finds “Furniture / Seating / Chairs”); and, for a category, the description of each form field (type, required or not, list of choices, free input allowed or not). The tree, large and rarely modified, is cached and shared between clients; only the client's permissions are requested again on each request. I wrote the field requirement rules and the module's unit and e2e tests. On the mobile side, the “Characteristics” screen is generated from the server's response, with no screen hard-coded per category, and its validation is built from the required fields."
+        },
+        "result": {
+          "heading": "The result",
+          "body": "The BFF carries the business logic, the mobile app displays what it is given. Adding a category or a characteristic in the back office makes it appear in the app without a new mobile release."
+        },
+        "next": {
+          "heading": "What I would change",
+          "body": "The cache is in memory and expires after 10 minutes. With several instances, I would move to a shared cache (Redis), with invalidation triggered by the back office (webhook or taxonomy version number) rather than a simple expiration."
+        }
+      }
+    },
+    "moodoow-lambda-opta": {
+      "title": "A serverless service and the cascading import of a sports data API",
+      "subtitle": "Moodoow · AWS Lambda and Opta API",
+      "sections": {
+        "context": {
+          "heading": "The context",
+          "body": "Moodoow is a sports app: fans follow teams and matches and react live. The back end is split into small AWS Lambda services, one per domain, which share internal libraries (data models, authentication). It was my first back-end experience, over a little more than two months."
+        },
+        "need": {
+          "heading": "The need",
+          "body": "The app knew the teams, but not the people in them."
+        },
+        "done": {
+          "heading": "What I did",
+          "body": "I created from scratch a Lambda service for players, referees and coaches (football, rugby, handball): data model, read routes and admin-only write routes, Serverless configuration for the dev, beta and prod environments. Then the automatic import from the Opta API, in cascade: the current competitions, their schedule, the teams entered without duplicates, each team's squad, the mapping between a team's Opta identifier and its Moodoow identifier, and finally the transformation of each player into the internal format. The import first ran as a scheduled task, then I made it triggerable on demand through a dedicated route."
+        },
+        "shows": {
+          "heading": "What this case shows",
+          "body": "The integration of a third-party data provider across several levels, with identifier mapping between two systems, in a microservices architecture with shared code."
+        }
+      }
+    },
+    "scaleway-refactorisation": {
+      "title": "19 duplicated modules merged into one generic feature",
+      "subtitle": "Scaleway · 2025-2026 · technical owner of the front end of an internal tool",
+      "sections": {
+        "context": {
+          "heading": "The context",
+          "body": "The hardware team managed its resources in several separate tools: component catalog, assembly manuals, commercial offers, tracking of physical assets. The internal tool had to bring them together in a single interface. I was the technical owner of its front end, on a freelance assignment."
+        },
+        "done": {
+          "heading": "What I did",
+          "body": "I shipped small features to production from the first week, then a first large feature, the composition of assembly manuals. As I went along, I proposed and presented to the team a refactoring of the route and folder organization, which I carried out: a feature-based architecture, each business domain isolated, with shared components, and unit and integration tests."
+        },
+        "result": {
+          "heading": "The result",
+          "body": "19 duplicated modules merged into a single generic feature, and 20 route files reduced to one. A codebase that is simpler for the team to understand, and features that are quicker to add thanks to the shared components."
+        }
+      }
+    }
   },
   "cta": {
     "title": "tell me about your business",

@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { HeroSection } from "@/components/hero-section/hero-section";
 import { AboutSection } from "@/components/about-section/about-section";
 import { ServicesSection } from "@/components/services-section/services-section";
-import { ProjectsSection } from "@/components/projects-section/projects-section";
+import { ExperienceSection } from "@/components/experience-section/experience-section";
 import { SectionTitle } from "@/components/section-title/section-title";
 import { ChannelList } from "@/components/social-links/social-links";
 import { useTranslations } from "next-intl";
@@ -20,7 +20,7 @@ const LandingPage: React.FC = () => {
       <HeroSection />
       <AboutSection />
       <ServicesSection />
-      <ProjectsSection />
+      <ExperienceSection />
 
       <section id="contact" className="px-6 pb-16 pt-20 md:px-12 lg:pt-24">
         <div className="mx-auto max-w-6xl">
