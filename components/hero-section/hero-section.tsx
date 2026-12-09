@@ -9,14 +9,15 @@ import { buttonPrimary, buttonSecondary } from "@/lib/button-styles";
 import { CALENDLY_URL, MALT_URL, RESUME_URLS } from "@/lib/links";
 
 // Hero, after the "product engineer" / LangGraph landing compositions, with
-// the working method drawn below it as an animated diagram (after the
-// browser-use.com hero schema). It replaces the former services section.
-// - Row 1 (12 columns from `lg`): the text column (signature line, role in
-//   the signature blue, offer, two buttons) and, bottom-aligned on the right,
-//   the identity block: a small duotone portrait next to the name, the stack
-//   and the links.
-// - Row 2: the process diagram, full width.
-// Below `lg` everything stacks in reading order.
+// the working method drawn as an animated diagram (after the browser-use.com
+// hero schema). It replaces the former services section.
+// From `lg`, two columns:
+// - 2/3: the brand (signature line), the role in the signature blue, the
+//   offer, the two buttons, then the process diagram.
+// - 1/3: the duotone portrait, stretched to the height of the left column so
+//   its top meets the signature line and its caption (name, stack, links)
+//   ends on the diagram's bottom edge.
+// Below `lg` everything stacks: text, buttons, portrait and caption, diagram.
 export const HeroSection = () => {
   const t = useTranslations("hero");
   const tContact = useTranslations("contact");
@@ -25,45 +26,53 @@ export const HeroSection = () => {
 
   return (
     <section className="relative w-full bg-background page-x pb-16 pt-28 lg:pb-20 lg:pt-[136px]">
-      <div className="grid gap-y-10 lg:grid-cols-12 lg:items-end lg:gap-x-6">
-        <div className="lg:col-span-8">
-          <h1>
-            {/* Signature line: the blue a-mate logo + a-mate.tech. The name is
-                shown in the identity block; here it stays for search engines
-                and screen readers. */}
-            <span className="mb-5 flex items-center gap-3 font-mono text-base lowercase text-muted-foreground">
-              <AmateLogo className="size-9 lg:size-10" />
-              a-mate.tech
-            </span>
-            <span className="sr-only">Jean-Charles Barq, </span>
-            <span className="block text-[clamp(3.5rem,15vw,5.5rem)] font-medium leading-[0.9] tracking-[-0.03em] text-primary lg:whitespace-nowrap lg:text-[clamp(4rem,6.4vw,6.25rem)]">
-              {t("headline")}
-            </span>
-          </h1>
+      <div className="flex flex-col gap-y-12 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-x-12">
+        {/* `contents` below `lg`, so the portrait can slot between the buttons
+            and the diagram on phones */}
+        <div className="contents lg:block">
+          <div className="order-1 lg:order-none">
+            <h1>
+              {/* Signature line: the blue a-mate logo + a-mate.tech. The name
+                  is shown under the portrait; here it stays for search engines
+                  and screen readers. */}
+              <span className="mb-5 flex items-center gap-3 font-mono text-base lowercase text-muted-foreground lg:mb-8">
+                <AmateLogo className="size-9 lg:size-10" />
+                a-mate.tech
+              </span>
+              <span className="sr-only">Jean-Charles Barq, </span>
+              <span className="block text-[clamp(3.5rem,15vw,5.5rem)] font-medium leading-[0.9] tracking-[-0.03em] text-primary lg:whitespace-nowrap lg:text-[clamp(4rem,6.4vw,6.25rem)]">
+                {t("headline")}
+              </span>
+            </h1>
 
-          <p className="mt-8 max-w-[40ch] text-xl leading-snug text-foreground/85 lg:mt-10 lg:text-2xl">
-            {t.rich("accroche", {
-              strong: (chunks) => <strong className="font-normal text-foreground">{chunks}</strong>,
-            })}
-          </p>
+            <p className="mt-8 max-w-[40ch] text-xl leading-snug text-foreground/85 lg:mt-10 lg:text-2xl">
+              {t.rich("accroche", {
+                strong: (chunks) => <strong className="font-normal text-foreground">{chunks}</strong>,
+              })}
+            </p>
 
-          <div id="hero-actions" className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href={MALT_URL} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
-              {tContact("malt")} <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
-              {tContact("call")} <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
+            <div id="hero-actions" className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-10">
+              <a href={MALT_URL} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
+                {tContact("malt")} <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
+                {tContact("call")} <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="order-3 lg:order-none lg:mt-14">
+            <ProcessDiagram />
           </div>
         </div>
 
-        {/* Identity: the portrait as a small blue duotone (the wrapper color
-            becomes the highlights, the multiplied grayscale photo draws the
-            shadows, a `lighten` layer lifts them to the page ground), then the
-            name, the stack and the links. */}
-        <div className="flex items-start gap-4 lg:col-span-4 lg:justify-self-end">
+        {/* Identity: the portrait as a blue duotone (the wrapper color becomes
+            the highlights, the multiplied grayscale photo draws the shadows, a
+            `lighten` layer lifts them to the page ground), then the name, the
+            stack and the links. */}
+        <figure className="order-2 flex w-full max-w-sm flex-col lg:order-none lg:max-w-none">
           <div
-            className="relative isolate size-[72px] flex-shrink-0 overflow-hidden rounded-md border border-border"
+            className="relative isolate aspect-[4/5] w-full overflow-hidden rounded-md border border-border lg:aspect-auto lg:min-h-[320px] lg:flex-1"
             style={{ backgroundColor: "color-mix(in srgb, var(--primary) 48%, var(--background))" }}
           >
             <Image
@@ -71,12 +80,12 @@ export const HeroSection = () => {
               alt="Jean-Charles Barq"
               fill
               priority
-              sizes="72px"
-              className="object-cover object-top grayscale contrast-125 mix-blend-multiply"
+              sizes="(min-width: 1024px) 420px, 384px"
+              className="object-cover object-[center_20%] grayscale contrast-125 mix-blend-multiply"
             />
             <div className="absolute inset-0 bg-background mix-blend-lighten" aria-hidden="true" />
           </div>
-          <div className="min-w-0 max-w-[30ch]">
+          <figcaption className="mt-4">
             <p className="font-medium text-foreground">Jean-Charles Barq</p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("subphrase")}</p>
             <div className="mt-2 flex gap-5 text-sm text-muted-foreground">
@@ -95,12 +104,8 @@ export const HeroSection = () => {
                 {tContact("resume")} <ArrowUpRight className="size-3" aria-hidden="true" />
               </a>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-14 lg:mt-16">
-        <ProcessDiagram />
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

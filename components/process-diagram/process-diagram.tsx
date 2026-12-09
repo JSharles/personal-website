@@ -87,7 +87,7 @@ export const ProcessDiagram = () => {
   return (
     <ol
       ref={ref}
-      className="grid items-stretch gap-0 lg:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)_3.5rem_minmax(0,1fr)]"
+      className="grid items-stretch gap-0 lg:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)_2.5rem_minmax(0,1fr)]"
     >
       {steps.map((step, i) => (
         <li key={i} className="contents">
