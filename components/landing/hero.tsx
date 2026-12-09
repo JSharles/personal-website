@@ -13,6 +13,11 @@ import { SiteHeader } from "./site-header";
 // to the top-right corner.
 const TOP: [number, number][] = [[0, .53], [.15, .54], [.3, .49], [.38, .41], [.45, .33], [.52, .26], [.6, .19], [.68, .12], [.75, .06], [.82, .01], [1, -.01]];
 const BOT: [number, number][] = [[0, 1.01], [.2, 1.01], [.33, .95], [.42, .87], [.5, .79], [.6, .69], [.7, .58], [.78, .49], [.86, .44], [1, .42]];
+// On a phone the same story is told in the free band between the value
+// proposition and the identity block (fractions of that band): one whole
+// ribbon, rising from bottom left to top right, nothing under the menu bar
+const TOP_M: [number, number][] = [[0, .62], [.25, .55], [.5, .38], [.75, .14], [1, 0]];
+const BOT_M: [number, number][] = [[0, 1], [.3, 1], [.55, .9], [.8, .72], [1, .62]];
 const curve = (pts: [number, number][], u: number) => {
   for (let i = 1; i < pts.length; i++)
     if (u <= pts[i][0]) {
@@ -70,11 +75,17 @@ const usePixelRibbon = (
         const b = ref.current.getBoundingClientRect();
         return [{ x0: b.left - cb.left - m, x1: b.right - cb.left + m, y0: b.top - cb.top - m, y1: b.bottom - cb.top + m }];
       });
+      const mobile = W < 700;
+      // phone: the ribbon lives between the two cut-outs only
+      const band = mobile && zones.length === 2
+        ? { r0: Math.ceil(zones[0].y1 / S), r1: Math.floor(zones[1].y0 / S) - 1 }
+        : null;
+      const fall = band ? 24 : 90;
       // soft edge around each cut-out: squares thin out over ~90px
       const softOut = (c: number, r: number) => {
         const cx = c * S + S / 2, cy = r * S + S / 2;
         const d = Math.min(...zones.map((z) => Math.hypot(Math.max(z.x0 - cx, 0, cx - z.x1), Math.max(z.y0 - cy, 0, cy - z.y1))));
-        return d < 90 && rnd() > d / 90;
+        return d < fall && rnd() > d / fall;
       };
       let tStep = 0, bStep = 0, run = 0;
       for (let c = 0; c < cols; c++) {
@@ -84,7 +95,9 @@ const usePixelRibbon = (
         }
         const u = c / (cols - 1);
         const order = clamp((u - .04) / .62);
-        const top = Math.round(curve(TOP, u) * rows) + tStep, bot = Math.round(curve(BOT, u) * rows) + bStep;
+        const [top, bot] = band
+          ? [TOP_M, BOT_M].map((k, i) => band.r0 + Math.round(curve(k, u) * (band.r1 - band.r0)) + (i ? bStep : tStep) / 2)
+          : [Math.round(curve(TOP, u) * rows) + tStep, Math.round(curve(BOT, u) * rows) + bStep];
         for (let r = 0; r < rows; r++) {
           let on = r >= top && r <= bot;
           const dEdge = Math.min(Math.abs(r - top), Math.abs(r - bot));
@@ -93,10 +106,11 @@ const usePixelRibbon = (
           if (!on && (r < top || r > bot)) {
             const out = r < top ? top - r : r - bot;
             const below = r > bot ? (u > .62 ? 2.4 : 1) : 1;
-            const spread = lerp(7, 4 * below, order), pLoose = lerp(.3, .13 * below, order);
+            const spread = band ? lerp(3, 2, order) : lerp(7, 4 * below, order), pLoose = lerp(.3, .13 * below, order);
             if (out <= spread && rnd() < pLoose / Math.sqrt(out)) on = true;
           }
           if (!on || blocked(c, r) || softOut(c, r)) continue;
+          if (band && (r < band.r0 - 2 || r > band.r1 + 1)) continue;
           const cell: Cell = {
             c, r, x: c * S, y: r * S, sx: rnd() * W, sy: rnd() * H,
             delay: u * 1000 + rnd() * 500, color: rgb(gradient(u + (rnd() - .5) * .05)),
