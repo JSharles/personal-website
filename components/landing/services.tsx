@@ -39,7 +39,7 @@ export const Services = () => {
       </div>
       <div className="offers">
         {offers.map((o, i) => (
-          <article className="offer" key={o.name} style={{ ["--c" as string]: COLORS[i] }}>
+          <article className="offer" key={o.name}>
             <div className="top">
               <span className="n">{String(i + 1).padStart(2, "0")}</span>
               <Glyph i={i} />

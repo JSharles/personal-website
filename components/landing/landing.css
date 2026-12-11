@@ -161,28 +161,27 @@
 .lp .pane h4 { display: flex; gap: 10px; align-items: baseline; font-family: var(--font-space-grotesk), system-ui, sans-serif; font-weight: 600; font-size: 17px; color: #1D1D1F; }
 .lp .pane h4 em { font: 12px var(--font-ibm-plex-mono), ui-monospace, monospace; font-style: normal; color: #66666B; }
 .lp .pane section p { margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3A3E; }
-/* Services: four ways to work together, one colour per offer along the gradient */
+/* Services: four ways to work together. Quiet cards, no hover; colour only in the square glyph */
 .lp .services { max-width: 1280px; margin: 0 auto; padding: 0 28px 120px; font-family: var(--font-inter), system-ui, sans-serif; }
 .lp .services .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 32px; }
 .lp .services .kick { font: 12.5px var(--font-ibm-plex-mono), ui-monospace, monospace; color: #5E5E63; }
 .lp .services h2 { font-family: var(--font-space-grotesk), system-ui, sans-serif; font-weight: 600; letter-spacing: -.025em; line-height: 1.05; font-size: clamp(30px, 3.4vw, 46px); color: #1D1D1F; margin-top: 12px; }
 .lp .services .head p { max-width: 26em; font-size: 15.5px; line-height: 1.55; color: #5E5E63; }
 .lp .offers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.lp .offer { position: relative; display: flex; flex-direction: column; background: #F8F7F4; border: 1px solid rgba(29,29,31,.1); border-radius: 18px; padding: 22px 22px 20px; overflow: hidden; }
-.lp .offer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c); }
+.lp .offer { display: flex; flex-direction: column; background: #F8F7F4; border: 1px solid rgba(29,29,31,.1); border-radius: 16px; padding: 24px; }
 .lp .offer .top { display: flex; justify-content: space-between; align-items: center; }
-.lp .offer .n { font: 12.5px var(--font-ibm-plex-mono), ui-monospace, monospace; color: #8E8E93; }
+.lp .offer .n { font: 12.5px var(--font-ibm-plex-mono), ui-monospace, monospace; color: #66666B; }
 .lp .glyph { display: grid; grid-template-columns: repeat(8, 6px); gap: 2px; }
 .lp .glyph i { width: 6px; height: 6px; border-radius: 1px; background: rgba(29,29,31,.06); }
-.lp .offer h3 { margin-top: 26px; font-family: var(--font-space-grotesk), system-ui, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: -.015em; color: #1D1D1F; min-height: 2.4em; }
-.lp .offer .when { margin-top: 8px; font-size: 14px; line-height: 1.45; color: #8E8E93; }
-.lp .offer .body { margin-top: 14px; font-size: 14.5px; line-height: 1.6; color: #3A3A3E; }
-.lp .offer ul { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(29,29,31,.1); display: flex; flex-direction: column; gap: 8px; }
+.lp .offer h3 { margin-top: 24px; font-family: var(--font-space-grotesk), system-ui, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: -.015em; color: #1D1D1F; min-height: 2.4em; }
+.lp .offer .when { margin-top: 8px; font-size: 14px; line-height: 1.5; color: #5E5E63; }
+.lp .offer .body { margin-top: 16px; font-size: 14.5px; line-height: 1.6; color: #3A3A3E; }
+.lp .offer ul { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(29,29,31,.1); display: flex; flex-direction: column; gap: 8px; }
 .lp .offer li { display: flex; gap: 10px; align-items: baseline; font-size: 14px; color: #1D1D1F; }
-.lp .offer li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 1px; background: var(--c); transform: translateY(-1px); }
-.lp .offer .format { margin-top: auto; padding-top: 20px; font: 12px var(--font-ibm-plex-mono), ui-monospace, monospace; color: #66666B; }
-.lp .unsure { margin-top: 22px; font-size: 15px; color: #5E5E63; }
-.lp .unsure a { color: #1D1D1F; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(29,29,31,.3); }
+.lp .offer li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 1px; background: rgba(29,29,31,.3); transform: translateY(-2px); }
+.lp .offer .format { margin-top: auto; padding-top: 24px; font: 12px var(--font-ibm-plex-mono), ui-monospace, monospace; color: #66666B; }
+.lp .unsure { margin-top: 24px; font-size: 15px; color: #5E5E63; }
+.lp .unsure a { color: #1D1D1F; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(29,29,31,.3); transition: border-color .2s; }
 .lp .unsure a:hover { border-color: #1D1D1F; }
 @media (max-width: 1100px) { .lp .offers { grid-template-columns: repeat(2, 1fr); } }
 /* About: text-led, two columns */
