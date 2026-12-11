@@ -206,6 +206,7 @@
   },
   "home": {
     "nav": {
+      "services": "Services",
       "method": "Method",
       "experience": "Experience",
       "about": "About",
@@ -233,12 +234,62 @@
         {
           "value": "Full stack",
           "label": "React, Next.js, React Native, Node.js, NestJS"
-        },
-        {
-          "value": "3 languages",
-          "label": "French, English, Spanish"
         }
       ]
+    },
+    "services": {
+      "kicker": "Services",
+      "title_1": "Four ways",
+      "title_2": "to work together",
+      "text": "Depending on where your project stands: get a clear picture, scope it, build it, or strengthen a team already in place.",
+      "items": [
+        {
+          "name": "Product and technical audit",
+          "when": "Your product or internal tool is stalling, and nobody is quite sure why.",
+          "body": "I review the code, the architecture and the user journeys, then tell you what is blocking and in which order to tackle it.",
+          "get": [
+            "Prioritised report",
+            "Risks and technical debt",
+            "Estimates for each workstream"
+          ],
+          "format": "A few days to 2 weeks"
+        },
+        {
+          "name": "Scoping and requirements",
+          "when": "You have a process to turn into a tool, but the scope is still fuzzy.",
+          "body": "Sessions with the business teams, process mapping, a Figma prototype, then a prioritised and estimated MVP.",
+          "get": [
+            "User journeys and prototype",
+            "MVP backlog",
+            "Technical choices and estimate"
+          ],
+          "format": "1 to 3 weeks"
+        },
+        {
+          "name": "End-to-end MVP delivery",
+          "when": "You want a first product in production without hiring a team.",
+          "body": "From scoping to production: web, API and mobile if needed, with regular releases tested by your users.",
+          "get": [
+            "Web and API (Next.js, NestJS)",
+            "React Native mobile app",
+            "Tests, CI/CD, go-live"
+          ],
+          "format": "2 to 4 months"
+        },
+        {
+          "name": "Team reinforcement",
+          "when": "Your team needs an autonomous full stack developer, fast.",
+          "body": "I join your team and own a feature or a front end end to end, UX proposals included.",
+          "get": [
+            "Technical owner of a scope",
+            "Code review and tests",
+            "UX proposals"
+          ],
+          "format": "Engagements of 3 months or more"
+        }
+      ],
+      "unsure": "Not sure yet what you need? A 30-minute call is enough to find out.",
+      "unsure_link": "Book a call"
     },
     "method": {
       "kicker": "Method",

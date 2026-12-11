@@ -37,6 +37,7 @@ export const SiteHeader = () => {
   }, [open]);
 
   const links = [
+    { id: "services", label: t("services") },
     { id: "methode", label: t("method") },
     { id: "experience", label: t("experience") },
     { id: "a-propos", label: t("about") },
