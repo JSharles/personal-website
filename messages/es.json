@@ -206,6 +206,7 @@
   },
   "home": {
     "nav": {
+      "services": "Servicios",
       "method": "Método",
       "experience": "Experiencia",
       "about": "Sobre mí",
@@ -233,12 +234,62 @@
         {
           "value": "Full stack",
           "label": "React, Next.js, React Native, Node.js, NestJS"
-        },
-        {
-          "value": "3 idiomas",
-          "label": "francés, inglés, español"
         }
       ]
+    },
+    "services": {
+      "kicker": "Servicios",
+      "title_1": "Cuatro formas",
+      "title_2": "de trabajar juntos",
+      "text": "Según en qué punto esté su proyecto: ver claro, definirlo, construirlo o reforzar un equipo ya en marcha.",
+      "items": [
+        {
+          "name": "Auditoría de producto y técnica",
+          "when": "Su producto o herramienta interna se estanca y nadie sabe bien por qué.",
+          "body": "Reviso el código, la arquitectura y los recorridos de usuario, y le digo qué bloquea y en qué orden abordarlo.",
+          "get": [
+            "Informe priorizado",
+            "Riesgos y deuda técnica",
+            "Estimación de cada frente"
+          ],
+          "format": "De unos días a 2 semanas"
+        },
+        {
+          "name": "Definición y toma de requisitos",
+          "when": "Tiene un proceso que digitalizar, pero el alcance sigue siendo difuso.",
+          "body": "Sesiones con los equipos de negocio, mapa de procesos, prototipo en Figma y un MVP priorizado y estimado.",
+          "get": [
+            "Recorridos y prototipo",
+            "Backlog del MVP",
+            "Decisiones técnicas y estimación"
+          ],
+          "format": "De 1 a 3 semanas"
+        },
+        {
+          "name": "MVP entregado de principio a fin",
+          "when": "Quiere un primer producto en producción sin montar un equipo.",
+          "body": "De la definición a la puesta en producción: web, API y móvil si hace falta, con entregas regulares probadas por sus usuarios.",
+          "get": [
+            "Web y API (Next.js, NestJS)",
+            "App móvil React Native",
+            "Tests, CI/CD, puesta en producción"
+          ],
+          "format": "De 2 a 4 meses"
+        },
+        {
+          "name": "Refuerzo de equipo",
+          "when": "Su equipo necesita un desarrollador full stack autónomo, rápido.",
+          "body": "Me uno a su equipo y me encargo de una funcionalidad o de un front de principio a fin, propuestas de UX incluidas.",
+          "get": [
+            "Owner técnico de un ámbito",
+            "Revisión de código y tests",
+            "Propuestas de UX"
+          ],
+          "format": "Misiones de 3 meses o más"
+        }
+      ],
+      "unsure": "¿Aún no sabe qué necesita? Una llamada de 30 minutos basta para saberlo.",
+      "unsure_link": "Reservar una llamada"
     },
     "method": {
       "kicker": "Método",
