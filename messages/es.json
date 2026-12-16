@@ -191,10 +191,6 @@
         "result": {
           "heading": "El resultado",
           "body": "Un POC funcional. 5 paquetes publicados, 8 módulos reutilizables, 13 componentes de UI y un flujo de autenticación completo conectado a la API real."
-        },
-        "hindsight": {
-          "heading": "En retrospectiva",
-          "body": "Hoy montaría un solo store desde el host, mantendría una sola capa de acceso a datos (RTK Query), pasaría la configuración mediante un provider explícito, agruparía los paquetes en un monorepo con Changesets y guardaría el token en el Keychain y el Keystore."
         }
       },
       "figure_alt": "Diagrama de arquitectura del POC de Moodoow Sports: app host, paquete features-library con 8 módulos, ui-library, services-library y API",

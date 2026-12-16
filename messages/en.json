@@ -191,10 +191,6 @@
         "result": {
           "heading": "The result",
           "body": "A working POC. 5 published packages, 8 reusable modules, 13 UI components, and a complete authentication flow connected to the real API."
-        },
-        "hindsight": {
-          "heading": "In hindsight",
-          "body": "Today I would mount a single store from the host, keep a single data access layer (RTK Query), pass the config through an explicit provider, group the packages in a monorepo with Changesets, and store the token in the Keychain and the Keystore."
         }
       },
       "figure_alt": "Architecture diagram of the Moodoow Sports POC: host app, features-library package with 8 modules, ui-library, services-library and API",

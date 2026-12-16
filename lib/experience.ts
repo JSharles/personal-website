@@ -133,7 +133,7 @@ export const CASES: TechnicalCase[] = [
   {
     slug: "moodoow-sports-architecture",
     experienceId: "moodoow",
-    sections: ["context", "problem", "architecture", "tooling", "result", "hindsight"],
+    sections: ["context", "problem", "architecture", "tooling", "result"],
     stack: [
       "React Native",
       "TypeScript",
