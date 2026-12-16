@@ -124,6 +124,7 @@
     "back": "Volver a la experiencia",
     "stockoss-formulaires-serveur": {
       "title": "Formularios generados por el servidor para una app de almacén",
+      "short": "Formularios generados por el servidor",
       "subtitle": "Stockoss · 2023-2025 · BFF NestJS y React Native",
       "sections": {
         "problem": {
@@ -144,8 +145,36 @@
         }
       }
     },
+    "stockoss-import-excel": {
+      "title": "Importar cientos de contactos y lugares desde un archivo Excel",
+      "short": "Importación masiva desde Excel",
+      "subtitle": "Stockoss · diciembre 2024 · API NestJS",
+      "sections": {
+        "problem": {
+          "heading": "El problema",
+          "body": "El directorio de un cliente contiene sus contactos (personas) y sus lugares (direcciones de recogida y de entrega). Un nuevo cliente llega con cientos de direcciones en un archivo Excel cuyas columnas no siguen ningún formato común. Sin importación, el equipo tiene que volver a introducirlo todo en el área de cliente."
+        },
+        "solution": {
+          "heading": "La solución",
+          "body": "Dos endpoints internos, usados por el equipo a través de Swagger o Postman (el front no los llama), con instrucciones en el README: el primero crea los contactos, el segundo crea los lugares, cada uno vinculado a su contacto por defecto (encontrado por email). Cada uno recibe el archivo .xlsx y un mapper JSON que indica qué columna del archivo corresponde a qué campo de la base de datos (<code>'{' \"email\": \"Mail\", \"phone_number\": \"Téléphone\" '}'</code>). El archivo del cliente se importa sin renombrar sus columnas. Orden: primero los contactos, luego los lugares."
+        },
+        "processing": {
+          "heading": "El procesamiento",
+          "body": "La limpieza está agrupada en un servicio compartido por las dos importaciones. Lectura de la primera hoja (librería xlsx), con un error si el libro está vacío. Verificación del mapper antes de cualquier escritura: si una columna indicada no existe en el archivo, la importación se rechaza con la lista de columnas no encontradas. Normalización de los contactos: nombres limpiados y capitalizados (separación de nombre y apellido cuando el archivo solo tiene una columna «nombre completo»), emails en minúsculas, teléfonos internacionales con libphonenumber-js (prefijo separado del número nacional, lectura de los números franceses, valor original conservado si nada funciona), con tests parametrizados sobre los teléfonos. Para los lugares, la dirección se verifica con la API de Google Places: una dirección dudosa se guarda igualmente, con el prefijo <code>[ Adresse invalide ]</code>, para corregirla a mano sin bloquear la importación. Por último, el guardado se hace fila por fila con un informe: número de inserciones, número de fallos y, para cada error, la fila errónea y el mensaje."
+        },
+        "shows": {
+          "heading": "Lo que muestra este caso",
+          "body": "Un pequeño pipeline de ingesta: lectura, verificación, normalización, validación por un servicio externo, persistencia, informe. Una configuración por fuente (el mapper) en lugar de un formato impuesto al cliente. Fallar pronto cuando la entrada no es válida, señalar sin bloquear cuando un dato es dudoso y dejar que una persona lo corrija. Reglas de normalización probadas."
+        }
+      },
+      "seo": {
+        "title": "Stockoss: importación masiva de contactos y lugares desde Excel (NestJS)",
+        "description": "Caso práctico: dos endpoints NestJS que importan cientos de contactos y direcciones desde el archivo Excel de un cliente, con normalización, verificaciones e informe fila por fila."
+      }
+    },
     "moodoow-lambda-opta": {
       "title": "Un servicio serverless y la importación en cascada de una API de datos deportivos",
+      "short": "Servicio serverless e importación de Opta",
       "subtitle": "Moodoow · AWS Lambda y API de Opta",
       "sections": {
         "context": {
@@ -164,6 +193,38 @@
           "heading": "Lo que muestra este caso",
           "body": "La integración de un proveedor de datos externo en varios niveles, con correspondencia de identificadores entre dos sistemas, en una arquitectura de microservicios con código compartido."
         }
+      }
+    },
+    "moodoow-sports-architecture": {
+      "title": "Desarrollar una funcionalidad una vez y reutilizarla en todas las apps",
+      "short": "Arquitectura modular de marca blanca",
+      "subtitle": "Moodoow Sports · diciembre 2021 – julio 2022 · diseño de la arquitectura y desarrollo, en solitario",
+      "sections": {
+        "context": {
+          "heading": "El contexto",
+          "body": "Moodoow Sports editaba una aplicación móvil deportiva de marca blanca. El CEO quería lanzar otras aplicaciones en otros verticales reutilizando funcionalidades existentes."
+        },
+        "problem": {
+          "heading": "El problema",
+          "body": "Una funcionalidad desarrollada para Moodoow Sports solo servía a Moodoow Sports. Pantallas, estado, llamadas a la API y estilos convivían en la misma base de código, así que reutilizar significaba copiar y luego mantener dos versiones."
+        },
+        "architecture": {
+          "heading": "La arquitectura",
+          "body": "La app de cada cliente se convierte en una carcasa ligera (configuración por entorno, tema, fuentes, imágenes, navegación). Cada funcionalidad es un módulo autónomo con su navigator y su slice de Redux, publicado en el paquete npm <code>features-library</code>. La interfaz está en <code>ui-library</code> y el acceso a los datos en <code>services-library</code> (RTK Query). Un nuevo vertical es una nueva carcasa que elige sus módulos."
+        },
+        "tooling": {
+          "heading": "Las herramientas",
+          "body": "Build con react-native-builder-bob, una app example por librería para desarrollar de forma aislada, versiones con release-it, conventional commits, commitlint y lefthook, publicación en GitHub Packages y scripts <code>create-module</code>, <code>create-view</code> y <code>create-comp</code>."
+        },
+        "result": {
+          "heading": "El resultado",
+          "body": "Un POC funcional. 5 paquetes publicados, 8 módulos reutilizables, 13 componentes de UI y un flujo de autenticación completo conectado a la API real."
+        }
+      },
+      "figure_alt": "Diagrama de arquitectura del POC de Moodoow Sports: app host, paquete features-library con 8 módulos, ui-library, services-library y API",
+      "seo": {
+        "title": "Moodoow Sports: una arquitectura React Native modular de marca blanca",
+        "description": "Caso práctico: cómo dividí una app móvil deportiva de marca blanca en módulos React Native publicados como paquetes npm, reutilizables de una app a otra."
       }
     },
     "scaleway-refactorisation": {
@@ -302,7 +363,6 @@
       "title_1": "Productos entregados,",
       "title_2": "del terreno a producción",
       "text": "Seis años construyendo herramientas de negocio y productos SaaS, tanto en startups como en grandes empresas.",
-      "badge": "Caso destacado",
       "case_button": "Ver el caso técnico",
       "case_link": "Caso técnico",
       "ams_tags": "Auditoría · Definición · Requisitos · Presupuesto",

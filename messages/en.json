@@ -124,6 +124,7 @@
     "back": "Back to experience",
     "stockoss-formulaires-serveur": {
       "title": "Server-generated forms for a warehouse app",
+      "short": "Server-generated forms",
       "subtitle": "Stockoss · 2023-2025 · NestJS BFF and React Native",
       "sections": {
         "problem": {
@@ -144,8 +145,36 @@
         }
       }
     },
+    "stockoss-import-excel": {
+      "title": "Importing hundreds of contacts and places from an Excel file",
+      "short": "Bulk import from Excel",
+      "subtitle": "Stockoss · December 2024 · NestJS API",
+      "sections": {
+        "problem": {
+          "heading": "The problem",
+          "body": "A client's directory holds its contacts (people) and its places (pickup and delivery addresses). A new client arrives with hundreds of addresses in an Excel file whose columns follow no common format. Without an import, the team has to re-enter everything in the client area."
+        },
+        "solution": {
+          "heading": "The solution",
+          "body": "Two internal endpoints, used by the team through Swagger or Postman (the front end does not call them), with instructions in the README: the first creates the contacts, the second creates the places, each linked to its default contact (found by email). Each one receives the .xlsx file and a JSON mapper that says which column of the file matches which database field (<code>'{' \"email\": \"Mail\", \"phone_number\": \"Téléphone\" '}'</code>). The client's file is imported without renaming its columns. Order: contacts first, then places."
+        },
+        "processing": {
+          "heading": "The processing",
+          "body": "The cleanup lives in a service shared by both imports. Reading the first sheet (xlsx library), with an error if the workbook is empty. Checking the mapper before any write: if a listed column does not exist in the file, the import is rejected with the list of missing columns. Normalizing contacts: names cleaned and capitalized (first name / last name split when the file has only a \"full name\" column), emails in lowercase, international phone numbers with libphonenumber-js (country code separated from the national number, French numbers parsed, original value kept if nothing works), with parameterized tests on phone numbers. For places, the address is checked through the Google Places API: a doubtful address is saved anyway, with the prefix <code>[ Adresse invalide ]</code>, so it can be fixed by hand without blocking the import. Finally, rows are saved one by one with a report: number of inserts, number of failures, and for each error the faulty row and the message."
+        },
+        "shows": {
+          "heading": "What this case shows",
+          "body": "A small ingestion pipeline: reading, checking, normalizing, validation by an external service, persistence, report. A config per source (the mapper) rather than a format imposed on the client. Failing early when the input is invalid, flagging without blocking when a value is doubtful, and letting a human fix it. Tested normalization rules."
+        }
+      },
+      "seo": {
+        "title": "Stockoss: bulk import of contacts and places from Excel (NestJS)",
+        "description": "Case study: two NestJS endpoints that import hundreds of contacts and addresses from a client's Excel file, with normalization, checks and a row-by-row report."
+      }
+    },
     "moodoow-lambda-opta": {
       "title": "A serverless service and the cascading import of a sports data API",
+      "short": "Serverless service and Opta import",
       "subtitle": "Moodoow · AWS Lambda and Opta API",
       "sections": {
         "context": {
@@ -164,6 +193,38 @@
           "heading": "What this case shows",
           "body": "The integration of a third-party data provider across several levels, with identifier mapping between two systems, in a microservices architecture with shared code."
         }
+      }
+    },
+    "moodoow-sports-architecture": {
+      "title": "Build a feature once, reuse it in every app",
+      "short": "Modular white-label architecture",
+      "subtitle": "Moodoow Sports · December 2021 – July 2022 · architecture design and development, solo",
+      "sections": {
+        "context": {
+          "heading": "The context",
+          "body": "Moodoow Sports published a white-label sports mobile app. The CEO wanted to launch other apps in other verticals by reusing existing features."
+        },
+        "problem": {
+          "heading": "The problem",
+          "body": "A feature built for Moodoow Sports only served Moodoow Sports. Screens, state, API calls and styling lived in the same codebase, so reusing meant copying, then maintaining two versions."
+        },
+        "architecture": {
+          "heading": "The architecture",
+          "body": "Each client's app becomes a thin shell (per-environment config, theme, fonts, images, navigation). Each feature is a self-contained module with its own navigator and Redux slice, published in the <code>features-library</code> npm package. The UI lives in <code>ui-library</code>, data access in <code>services-library</code> (RTK Query). A new vertical is a new shell that picks its modules."
+        },
+        "tooling": {
+          "heading": "The tooling",
+          "body": "Builds with react-native-builder-bob, an example app per library to develop in isolation, versioning with release-it, conventional commits, commitlint and lefthook, publishing on GitHub Packages, and <code>create-module</code>, <code>create-view</code> and <code>create-comp</code> scripts."
+        },
+        "result": {
+          "heading": "The result",
+          "body": "A working POC. 5 published packages, 8 reusable modules, 13 UI components, and a complete authentication flow connected to the real API."
+        }
+      },
+      "figure_alt": "Architecture diagram of the Moodoow Sports POC: host app, features-library package with 8 modules, ui-library, services-library and API",
+      "seo": {
+        "title": "Moodoow Sports: a modular white-label React Native architecture",
+        "description": "Case study: how I split a white-label sports mobile app into React Native modules published as npm packages, reusable from one app to the next."
       }
     },
     "scaleway-refactorisation": {
@@ -302,7 +363,6 @@
       "title_1": "Shipped products,",
       "title_2": "from the field to production",
       "text": "Six years building business tools and SaaS products, in startups and large companies alike.",
-      "badge": "Featured case",
       "case_button": "Read the technical case",
       "case_link": "Technical case",
       "ams_tags": "Audit · Scoping · Requirements · Estimate",

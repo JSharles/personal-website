@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { CASES, getCase } from "@/lib/experience";
+import { CASES, figureSrc, getCase } from "@/lib/experience";
 import { SITE_URL } from "@/lib/constants";
 import { SiteHeader } from "@/components/landing/site-header";
 import "@/components/landing/landing.css";
@@ -27,9 +28,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!technicalCase || !hasLocale(routing.locales, locale)) return {};
 
   const t = await getTranslations({ locale, namespace: "cases" });
-  const title = `${t(`${slug}.title`)} | Jean-Charles Barq`;
-  // The description is the case's opening section, word for word
-  const description = t(`${slug}.sections.${technicalCase.sections[0]}.body`);
+  // A case may carry its own SEO title and description; otherwise the title
+  // is the case's title and the description its opening section, word for word
+  const title = `${t.has(`${slug}.seo.title`) ? t(`${slug}.seo.title`) : t(`${slug}.title`)} | Jean-Charles Barq`;
+  const description = t.has(`${slug}.seo.description`)
+    ? t(`${slug}.seo.description`)
+    : t(`${slug}.sections.${technicalCase.sections[0]}.body`);
   const path = (l: string) => `${SITE_URL}/${l}/cas/${slug}`;
 
   return {
@@ -95,6 +99,23 @@ export default async function CasePage({ params }: { params: Params }) {
                 code: (chunks) => <code>{chunks}</code>,
               })}
             </p>
+            {technicalCase.figure?.after === key && (
+              <a
+                href={figureSrc(technicalCase, locale)}
+                target="_blank"
+                rel="noopener"
+                className="mt-8 block cursor-zoom-in overflow-hidden rounded-xl border border-border bg-white"
+              >
+                <Image
+                  src={figureSrc(technicalCase, locale)!}
+                  alt={t(`${slug}.figure_alt`)}
+                  width={technicalCase.figure.width}
+                  height={technicalCase.figure.height}
+                  sizes="(max-width: 768px) 100vw, 68ch"
+                  className="block h-auto w-full"
+                />
+              </a>
+            )}
           </section>
         ))}
 

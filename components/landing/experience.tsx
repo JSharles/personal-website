@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { CASES, EXPERIENCES, casePath, type CaseSlug, type Experience as Job } from "@/lib/experience";
+import { CASES, EXPERIENCES, casePath, casesOf, figureSrc, type CaseSlug, type Experience as Job } from "@/lib/experience";
 import { fitCanvas, seeded } from "@/lib/pixels";
 
 const Tile = ({ job, label }: { job: Job; label: string }) => (
@@ -49,6 +49,7 @@ const CaseDrawer = ({ slug, onClose }: { slug: CaseSlug | null; onClose: () => v
   const t = useTranslations("cases");
   const tx = useTranslations("home.xp");
   const tn = useTranslations("home.nav");
+  const locale = useLocale();
   const close = useRef<HTMLButtonElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState<CaseSlug | null>(slug);
@@ -83,6 +84,17 @@ const CaseDrawer = ({ slug, onClose }: { slug: CaseSlug | null; onClose: () => v
                 <section key={key}>
                   <h4><em>0{i + 1}</em>{t(`${c.slug}.sections.${key}.heading`)}</h4>
                   <p>{t.rich(`${c.slug}.sections.${key}.body`, { code: (chunks) => <code>{chunks}</code> })}</p>
+                  {c.figure?.after === key && (
+                    <a className="fig" href={figureSrc(c, locale)} target="_blank" rel="noopener">
+                      <Image
+                        src={figureSrc(c, locale)!}
+                        alt={t(`${c.slug}.figure_alt`)}
+                        width={c.figure.width}
+                        height={c.figure.height}
+                        sizes="(max-width: 700px) 100vw, 560px"
+                      />
+                    </a>
+                  )}
                 </section>
               ))}
             </>
@@ -93,11 +105,13 @@ const CaseDrawer = ({ slug, onClose }: { slug: CaseSlug | null; onClose: () => v
   );
 };
 
-// One featured case, then the other missions as an index of rows; a row with
-// a technical case opens it in the drawer
+// One featured case, then the other missions as an index of rows. A row with
+// one technical case opens it in the drawer; a row with several lists one
+// link per case, each opening its own drawer
 export const Experience = () => {
   const t = useTranslations("experience");
   const tx = useTranslations("home.xp");
+  const tc = useTranslations("cases");
   const locale = useLocale();
   const [open, setOpen] = useState<CaseSlug | null>(null);
   const onClose = useCallback(() => setOpen(null), []);
@@ -113,6 +127,7 @@ export const Experience = () => {
   });
   const [featured, ...others] = EXPERIENCES;
   const item = (id: string, key: string) => t(`items.${id}.${key}`);
+  const featuredCase = casesOf(featured.id)[0];
 
   return (
     <section className="xp" id="experience">
@@ -128,14 +143,13 @@ export const Experience = () => {
         <div className="body">
           <div className="top">
             <Tile job={featured} label={item(featured.id, "company")} />
-            <span className="badge">{tx("badge")}</span>
           </div>
           <h3>{item(featured.id, "company")}</h3>
           <p className="meta">{item(featured.id, "role")}<span className="when">{item(featured.id, "period")}</span></p>
           <p className="desc">{item(featured.id, "description")}</p>
           <div className="tags">{featured.stack.map((s) => <span key={s}>{s}</span>)}</div>
-          {featured.caseSlug && (
-            <a className="more" {...opener(featured.caseSlug)}>
+          {featuredCase && (
+            <a className="more" {...opener(featuredCase.slug)}>
               {tx("case_button")} <span aria-hidden="true">→</span>
             </a>
           )}
@@ -146,6 +160,7 @@ export const Experience = () => {
       <ol className="rows">
         {others.map((job) => {
           const company = item(job.id, "company");
+          const cases = casesOf(job.id);
           const content = (
             <>
               <Tile job={job} label={company} />
@@ -157,14 +172,25 @@ export const Experience = () => {
               <div>
                 <p className="desc">{item(job.id, "description")}</p>
                 <p className="stack">{job.stack.length ? job.stack.join(" · ") : tx("ams_tags")}</p>
-                {job.caseSlug && <span className="case">{tx("case_link")} →</span>}
+                {cases.length === 1 && <span className="case">{tx("case_link")} →</span>}
+                {cases.length > 1 && (
+                  <ul className="cases">
+                    {cases.map((c) => (
+                      <li key={c.slug}>
+                        <a className="case" {...opener(c.slug)}>
+                          {tx("case_link")} · {tc(`${c.slug}.short`)} <span aria-hidden="true">→</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </>
           );
           return (
             <li key={job.id}>
-              {job.caseSlug ? (
-                <a {...opener(job.caseSlug)}>{content}</a>
+              {cases.length === 1 ? (
+                <a {...opener(cases[0].slug)}>{content}</a>
               ) : (
                 <div className="plain">{content}</div>
               )}

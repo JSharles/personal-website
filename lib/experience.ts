@@ -2,12 +2,15 @@
 // Every visible string lives in `messages/{locale}.json` under
 // `experience.items.<id>.*` and `cases.<slug>.*`; this file only holds what
 // is not translated (order, logos, stacks, which case belongs to which job,
-// and the order of each case's sections).
+// and the order of each case's sections). A job can have several cases: they
+// are the entries of CASES with its `experienceId`, in the order of CASES.
 
 export type CaseSlug =
   | "scaleway-refactorisation"
   | "stockoss-formulaires-serveur"
-  | "moodoow-lambda-opta";
+  | "stockoss-import-excel"
+  | "moodoow-lambda-opta"
+  | "moodoow-sports-architecture";
 
 export type ExperienceId = "scaleway" | "stockoss" | "dgac" | "moodoow" | "ams";
 
@@ -21,7 +24,6 @@ export type Experience = {
   // Wide wordmark: needs a wide tile to stay legible
   wideLogo?: boolean;
   stack: string[];
-  caseSlug?: CaseSlug;
 };
 
 export type TechnicalCase = {
@@ -30,6 +32,14 @@ export type TechnicalCase = {
   // Keys of `cases.<slug>.sections.<key>` ({ heading, body }), in reading order
   sections: string[];
   stack: string[];
+  // A picture placed right after one section; `src` per locale, falling back
+  // to `default`. Its alt text is `cases.<slug>.figure_alt`.
+  figure?: {
+    after: string;
+    src: { default: string } & Partial<Record<string, string>>;
+    width: number;
+    height: number;
+  };
 };
 
 // Rendered top to bottom, in this order: the first one is the featured case,
@@ -49,7 +59,6 @@ export const EXPERIENCES: Experience[] = [
       "Vitest",
       "Figma",
     ],
-    caseSlug: "scaleway-refactorisation",
   },
   {
     id: "ams",
@@ -71,7 +80,6 @@ export const EXPERIENCES: Experience[] = [
       "TanStack Query",
       "Jest",
     ],
-    caseSlug: "stockoss-formulaires-serveur",
   },
   {
     id: "dgac",
@@ -99,16 +107,22 @@ export const EXPERIENCES: Experience[] = [
       "Serverless Framework",
       "MongoDB",
     ],
-    caseSlug: "moodoow-lambda-opta",
   },
 ];
 
+// When a job has several cases, they are listed in this order
 export const CASES: TechnicalCase[] = [
   {
     slug: "stockoss-formulaires-serveur",
     experienceId: "stockoss",
     sections: ["problem", "built", "result", "next"],
     stack: ["NestJS", "TypeScript", "React Native", "React Query", "Yup", "Jest"],
+  },
+  {
+    slug: "stockoss-import-excel",
+    experienceId: "stockoss",
+    sections: ["problem", "solution", "processing", "shows"],
+    stack: ["NestJS", "TypeScript", "xlsx", "libphonenumber-js", "Google Places API", "Swagger"],
   },
   {
     slug: "moodoow-lambda-opta",
@@ -122,6 +136,28 @@ export const CASES: TechnicalCase[] = [
       "MongoDB",
       "Mongoose",
     ],
+  },
+  {
+    slug: "moodoow-sports-architecture",
+    experienceId: "moodoow",
+    sections: ["context", "problem", "architecture", "tooling", "result"],
+    stack: [
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit",
+      "RTK Query",
+      "React Navigation",
+      "GitHub Packages",
+    ],
+    figure: {
+      after: "architecture",
+      src: {
+        default: "/images/cases/moodoow-sports-architecture-en.png",
+        fr: "/images/cases/moodoow-sports-architecture-fr.png",
+      },
+      width: 3840,
+      height: 2160,
+    },
   },
   {
     slug: "scaleway-refactorisation",
@@ -143,6 +179,12 @@ export const CASES: TechnicalCase[] = [
 ];
 
 export const getCase = (slug: string) => CASES.find((c) => c.slug === slug);
+
+// The cases of a job, in the order of CASES
+export const casesOf = (id: ExperienceId) => CASES.filter((c) => c.experienceId === id);
+
+export const figureSrc = (c: TechnicalCase, locale: string) =>
+  c.figure ? c.figure.src[locale] ?? c.figure.src.default : undefined;
 
 // Locale-prefixed path of a case page (same slug in every locale)
 export const casePath = (locale: string, slug: CaseSlug) => `/${locale}/cas/${slug}`;
