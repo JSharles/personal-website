@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { CALENDLY_URL, EMAIL_URL, GITHUB_URL, LINKEDIN_URL, MALT_URL, WHATSAPP_URL } from "@/lib/links";
@@ -63,7 +64,7 @@ export const Contact = () => {
         </div>
       </section>
       <footer className="foot">
-        <span className="brand2"><i aria-hidden="true" />a-mate.tech</span>
+        <Image className="brand2" src="/brand/logo-h1-horizontal.svg" alt="a-mate.tech" width={641} height={150} unoptimized />
         <span>© {new Date().getFullYear()} Jean-Charles Barq · {tf("footer")}</span>
       </footer>
     </>

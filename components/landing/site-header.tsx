@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,7 +20,7 @@ const useLocaleHref = () => {
   };
 };
 
-// Menu bar (a pill over the hero, black logo, one black call button), the
+// Menu bar (a pill over the hero, the H1 logo lockup, one black call button), the
 // vertical language switch on the left edge of the screen from `lg`, and the
 // mobile panel, which carries the languages below `lg`.
 export const SiteHeader = () => {
@@ -64,8 +65,7 @@ export const SiteHeader = () => {
         <div className="wrap">
           <nav aria-label="Menu">
             <a className="brand" href={`/${locale}`}>
-              <span className="logo" aria-hidden="true" />
-              a-mate.tech
+              <Image className="logo" src="/brand/logo-h1-horizontal.svg" alt="a-mate.tech" width={641} height={150} unoptimized priority />
             </a>
             <div className="links">
               {links.map((l) => (
