@@ -146,6 +146,7 @@
     },
     "moodoow-lambda-opta": {
       "title": "Un service serverless et l'import en cascade d'une API de données sportives",
+      "short": "Service serverless et import Opta",
       "subtitle": "Moodoow · AWS Lambda et API Opta",
       "sections": {
         "context": {
@@ -164,6 +165,42 @@
           "heading": "Ce que ce cas montre",
           "body": "L'intégration d'un fournisseur de données tiers sur plusieurs niveaux, avec correspondance d'identifiants entre deux systèmes, dans une architecture en microservices avec du code partagé."
         }
+      }
+    },
+    "moodoow-sports-architecture": {
+      "title": "Développer une fonctionnalité une fois, la réutiliser dans toutes les apps",
+      "short": "Architecture modulaire en marque blanche",
+      "subtitle": "Moodoow Sports · décembre 2021 – juillet 2022 · conception de l'architecture et développement, seul",
+      "sections": {
+        "context": {
+          "heading": "Le contexte",
+          "body": "Moodoow Sports éditait une application mobile sportive en marque blanche. Le CEO voulait lancer d'autres applications sur d'autres verticales en reprenant des fonctionnalités existantes."
+        },
+        "problem": {
+          "heading": "Le problème",
+          "body": "Une fonctionnalité développée pour Moodoow Sports ne servait qu'à Moodoow Sports. Écrans, état, appels API et style vivaient dans la même base de code, donc réutiliser voulait dire copier puis maintenir deux versions."
+        },
+        "architecture": {
+          "heading": "L'architecture",
+          "body": "L'app de chaque client devient une coquille mince (config par environnement, thème, polices, images, navigation). Chaque fonctionnalité est un module autonome avec son navigator et son slice Redux, publié dans le package npm <code>features-library</code>. L'interface est dans <code>ui-library</code>, l'accès aux données dans <code>services-library</code> (RTK Query). Une nouvelle verticale, c'est une nouvelle coquille qui choisit ses modules."
+        },
+        "tooling": {
+          "heading": "L'outillage",
+          "body": "Build avec react-native-builder-bob, une app example par librairie pour développer en isolation, versions avec release-it, conventional commits, commitlint et lefthook, publication sur GitHub Packages, scripts <code>create-module</code>, <code>create-view</code> et <code>create-comp</code>."
+        },
+        "result": {
+          "heading": "Le résultat",
+          "body": "Un POC fonctionnel. 5 packages publiés, 8 modules réutilisables, 13 composants UI, un parcours d'authentification complet branché sur l'API réelle."
+        },
+        "hindsight": {
+          "heading": "Avec le recul",
+          "body": "Aujourd'hui je monterais un seul store depuis le host, je garderais une seule couche d'accès aux données (RTK Query), je passerais la config par un provider explicite, je regrouperais les packages dans un monorepo avec Changesets, et je stockerais le token dans le Keychain et le Keystore."
+        }
+      },
+      "figure_alt": "Schéma d'architecture du POC Moodoow Sports : app hôte, package features-library avec 8 modules, ui-library, services-library et API",
+      "seo": {
+        "title": "Moodoow Sports : une architecture React Native modulaire en marque blanche",
+        "description": "Étude de cas : comment j'ai découpé une app mobile sportive en marque blanche en modules React Native publiés en packages npm, réutilisables d'une app à l'autre."
       }
     },
     "scaleway-refactorisation": {

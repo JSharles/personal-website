@@ -146,6 +146,7 @@
     },
     "moodoow-lambda-opta": {
       "title": "A serverless service and the cascading import of a sports data API",
+      "short": "Serverless service and Opta import",
       "subtitle": "Moodoow · AWS Lambda and Opta API",
       "sections": {
         "context": {
@@ -164,6 +165,42 @@
           "heading": "What this case shows",
           "body": "The integration of a third-party data provider across several levels, with identifier mapping between two systems, in a microservices architecture with shared code."
         }
+      }
+    },
+    "moodoow-sports-architecture": {
+      "title": "Build a feature once, reuse it in every app",
+      "short": "Modular white-label architecture",
+      "subtitle": "Moodoow Sports · December 2021 – July 2022 · architecture design and development, solo",
+      "sections": {
+        "context": {
+          "heading": "The context",
+          "body": "Moodoow Sports published a white-label sports mobile app. The CEO wanted to launch other apps in other verticals by reusing existing features."
+        },
+        "problem": {
+          "heading": "The problem",
+          "body": "A feature built for Moodoow Sports only served Moodoow Sports. Screens, state, API calls and styling lived in the same codebase, so reusing meant copying, then maintaining two versions."
+        },
+        "architecture": {
+          "heading": "The architecture",
+          "body": "Each client's app becomes a thin shell (per-environment config, theme, fonts, images, navigation). Each feature is a self-contained module with its own navigator and Redux slice, published in the <code>features-library</code> npm package. The UI lives in <code>ui-library</code>, data access in <code>services-library</code> (RTK Query). A new vertical is a new shell that picks its modules."
+        },
+        "tooling": {
+          "heading": "The tooling",
+          "body": "Builds with react-native-builder-bob, an example app per library to develop in isolation, versioning with release-it, conventional commits, commitlint and lefthook, publishing on GitHub Packages, and <code>create-module</code>, <code>create-view</code> and <code>create-comp</code> scripts."
+        },
+        "result": {
+          "heading": "The result",
+          "body": "A working POC. 5 published packages, 8 reusable modules, 13 UI components, and a complete authentication flow connected to the real API."
+        },
+        "hindsight": {
+          "heading": "In hindsight",
+          "body": "Today I would mount a single store from the host, keep a single data access layer (RTK Query), pass the config through an explicit provider, group the packages in a monorepo with Changesets, and store the token in the Keychain and the Keystore."
+        }
+      },
+      "figure_alt": "Architecture diagram of the Moodoow Sports POC: host app, features-library package with 8 modules, ui-library, services-library and API",
+      "seo": {
+        "title": "Moodoow Sports: a modular white-label React Native architecture",
+        "description": "Case study: how I split a white-label sports mobile app into React Native modules published as npm packages, reusable from one app to the next."
       }
     },
     "scaleway-refactorisation": {

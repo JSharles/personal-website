@@ -143,6 +143,11 @@
 .lp .rows .plain { display: grid; grid-template-columns: 104px minmax(0, 3fr) minmax(0, 5fr); gap: 28px; align-items: start; padding: 26px 18px; }
 .lp .tile .ini { font: 600 20px var(--font-space-grotesk), system-ui, sans-serif; color: #1D1D1F; }
 .lp .rows .case { font: 12px var(--font-ibm-plex-mono), ui-monospace, monospace; color: #1D1D1F; margin-top: 10px; display: inline-block; border-bottom: 1px solid rgba(29,29,31,.3); }
+/* Several cases on one row: one link each, the row itself stays still */
+.lp .rows .cases li { border: 0; }
+.lp .rows .cases { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.lp .rows .cases .case { display: inline; margin-top: 0; padding: 0; border-radius: 0; color: #1D1D1F; text-decoration: none; line-height: 1.6; }
+.lp .rows .cases .case:hover { border-color: #1D1D1F; background: none; }
 /* Technical case drawer */
 .lp .drawer { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
 .lp .drawer .veil { position: absolute; inset: 0; background: rgba(29,29,31,.28); opacity: 0; transition: opacity .3s; }
@@ -161,6 +166,8 @@
 .lp .pane h4 { display: flex; gap: 10px; align-items: baseline; font-family: var(--font-space-grotesk), system-ui, sans-serif; font-weight: 600; font-size: 17px; color: #1D1D1F; }
 .lp .pane h4 em { font: 12px var(--font-ibm-plex-mono), ui-monospace, monospace; font-style: normal; color: #66666B; }
 .lp .pane section p { margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3A3E; }
+.lp .pane .fig { display: block; margin-top: 18px; border: 1px solid rgba(29,29,31,.1); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
+.lp .pane .fig img { display: block; width: 100%; height: auto; }
 /* Services: four ways to work together. Quiet cards, no hover; colour only in the square glyph */
 .lp .services { max-width: 1280px; margin: 0 auto; padding: 0 28px 120px; font-family: var(--font-inter), system-ui, sans-serif; }
 .lp .services .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 32px; }
@@ -239,6 +246,7 @@
 .lp .me-card img { height: auto; }
 .lp .more { border: 0; cursor: pointer; }
 .lp .step:focus-visible, .lp .rows a:focus-visible { outline: 2px solid #1D1D1F; outline-offset: -2px; }
+.lp .rows .cases .case:focus-visible { outline-offset: 3px; }
 .lp .tile img { width: auto; height: auto; }
 .lp .lang a, .lp .langs a { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
