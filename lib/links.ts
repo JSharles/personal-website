@@ -6,9 +6,13 @@ export const GITHUB_URL = "https://github.com/JSharles";
 export const EMAIL_URL = "mailto:jeancharles@a-mate.tech";
 export const WHATSAPP_URL = "https://wa.me/+33767878027";
 
-// One resume per locale; the hero only shows the one matching the page.
+// One resume PDF per locale, served from /public/cv; the hero and About only show the one matching the page.
+const RESUME_EN = "/cv/CV-EN-Jean-Charles-Barq-Full-Stack-Product-Engineer.pdf";
+const RESUME_FR = "/cv/CV-FR-Jean-Charles-Barq-Full-Stack-Product-Engineer.pdf";
+const RESUME_ES = "/cv/CV-ES-Jean-Charles-Barq-Full-Stack-Product-Engineer.pdf";
+
 export const RESUME_URLS: Record<string, string> = {
-  en: "https://phrygian-turnover-e78.notion.site/Jean-Charles-Barq-216d5e95fa2480f8917bfac82a543be2",
-  fr: "https://phrygian-turnover-e78.notion.site/Jean-Charles-Barq-216d5e95fa2480139c2afdb1e9f03b2e",
-  es: "https://phrygian-turnover-e78.notion.site/Jean-Charles-Barq-216d5e95fa2480e681c0dfa32fc100b1",
+  en: RESUME_EN,
+  fr: RESUME_FR,
+  es: RESUME_ES,
 };
