@@ -143,7 +143,6 @@ export const Experience = () => {
         <div className="body">
           <div className="top">
             <Tile job={featured} label={item(featured.id, "company")} />
-            <span className="badge">{tx("badge")}</span>
           </div>
           <h3>{item(featured.id, "company")}</h3>
           <p className="meta">{item(featured.id, "role")}<span className="when">{item(featured.id, "period")}</span></p>
