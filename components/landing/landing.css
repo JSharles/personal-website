@@ -3,13 +3,13 @@
 /* The shape fills the hero edge to edge and top to bottom, as a wallpaper */
 .lp .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; }
 .lp .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* Menu bar: white pill over the wallpaper, black logo, one black button */
+/* Menu bar: white pill over the wallpaper, H1 logo lockup, one black button */
 .lp .bar { position: fixed; top: 20px; left: 0; right: 0; z-index: 10; }
 .lp .wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; position: relative; }
 .lp .bar nav { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 16px;
       background: #F8F7F4; border: 1px solid rgba(29,29,31,.12); border-radius: 12px; font-family: var(--font-inter), system-ui, sans-serif; }
-.lp .brand { display: flex; align-items: center; gap: 9px; font-family: var(--font-space-grotesk), system-ui, sans-serif; font-weight: 600; font-size: 16px; color: #1D1D1F; text-decoration: none; }
-.lp .brand .logo { width: 24px; height: 24px; background: #000; -webkit-mask: url(/images/logo-2026.png) center/contain no-repeat; mask: url(/images/logo-2026.png) center/contain no-repeat; }
+.lp .brand { display: flex; align-items: center; text-decoration: none; }
+.lp .brand .logo { display: block; height: 32px; width: auto; }
 .lp .links { display: flex; gap: 30px; font-size: 14px; }
 .lp .links a { color: #5E5E63; text-decoration: none; }
 .lp .links a:hover { color: #1D1D1F; }
@@ -218,8 +218,7 @@
 .lp .chan { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 6px 20px; font: 12.5px var(--font-ibm-plex-mono), ui-monospace, monospace; }
 .lp .chan a { color: #5E5E63; text-decoration: none; border-bottom: 1px solid transparent; } .lp .chan a:hover { color: #1D1D1F; border-color: rgba(29,29,31,.3); }
 .lp footer.foot { max-width: 1280px; margin: 0 auto; padding: 8px 28px 72px; display: flex; justify-content: space-between; gap: 20px; font: 12px var(--font-ibm-plex-mono), ui-monospace, monospace; color: #66666B; }
-.lp footer.foot .brand2 { display: inline-flex; align-items: center; gap: 8px; color: #1D1D1F; }
-.lp footer.foot .brand2 i { width: 16px; height: 16px; background: #1D1D1F; -webkit-mask: url(/images/logo-2026.png) center/contain no-repeat; mask: url(/images/logo-2026.png) center/contain no-repeat; }
+.lp footer.foot .brand2 { display: block; height: 22px; width: auto; }
 /* leave room for the vertical language switch on medium screens */
 @media (min-width: 901px) and (max-width: 1400px) { .lp .wrap, .lp .proof, .lp .services, .lp .method, .lp .xp, .lp .about, .lp .contact, .lp footer.foot { padding-left: 64px; } }
 @media (max-width: 900px) {
