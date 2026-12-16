@@ -124,6 +124,7 @@
     "back": "Retour à l'expérience",
     "stockoss-formulaires-serveur": {
       "title": "Des formulaires générés par le serveur pour une app d'entrepôt",
+      "short": "Formulaires générés par le serveur",
       "subtitle": "Stockoss · 2023-2025 · BFF NestJS et React Native",
       "sections": {
         "problem": {
@@ -142,6 +143,33 @@
           "heading": "Ce que je ferais évoluer",
           "body": "Le cache est en mémoire et expire au bout de 10 minutes. Avec plusieurs instances, je passerais à un cache partagé (Redis), avec une invalidation déclenchée par le back-office (webhook ou numéro de version de la taxonomie) plutôt qu'une simple expiration."
         }
+      }
+    },
+    "stockoss-import-excel": {
+      "title": "Importer des centaines de contacts et de lieux depuis un fichier Excel",
+      "short": "Import en masse depuis Excel",
+      "subtitle": "Stockoss · décembre 2024 · API NestJS",
+      "sections": {
+        "problem": {
+          "heading": "Le problème",
+          "body": "Le répertoire d'un client contient ses contacts (personnes) et ses lieux (adresses de collecte et de livraison). Un nouveau client arrive avec des centaines d'adresses dans un fichier Excel, dont les colonnes ne suivent aucun format commun. Sans import, l'équipe doit tout ressaisir dans l'espace client."
+        },
+        "solution": {
+          "heading": "La solution",
+          "body": "Deux endpoints internes, utilisés par l'équipe via Swagger ou Postman (le front ne les appelle pas), avec une notice dans le README : le premier crée les contacts, le second crée les lieux, chacun rattaché à son contact par défaut (retrouvé par email). Chacun reçoit le fichier .xlsx et un mapper JSON qui dit quelle colonne du fichier correspond à quel champ de la base (<code>'{' \"email\": \"Mail\", \"phone_number\": \"Téléphone\" '}'</code>). Le fichier du client s'importe sans renommer ses colonnes. Ordre : les contacts d'abord, puis les lieux."
+        },
+        "processing": {
+          "heading": "Le traitement",
+          "body": "Le nettoyage est regroupé dans un service partagé par les deux imports. Lecture de la première feuille (librairie xlsx), avec une erreur si le classeur est vide. Vérification du mapper avant toute écriture : si une colonne citée n'existe pas dans le fichier, l'import est refusé avec la liste des colonnes introuvables. Normalisation des contacts : noms nettoyés et capitalisés (découpage prénom / nom quand le fichier n'a qu'une colonne « nom complet »), emails en minuscules, téléphones internationaux avec libphonenumber-js (indicatif séparé du numéro national, lecture des numéros français, valeur d'origine conservée si rien ne marche), avec des tests paramétrés sur les téléphones. Pour les lieux, l'adresse est vérifiée via l'API Google Places : une adresse douteuse est enregistrée quand même, avec le préfixe <code>[ Adresse invalide ]</code>, pour être corrigée à la main sans bloquer l'import. Enfin, l'enregistrement se fait ligne par ligne avec un rapport : nombre d'insertions, nombre d'échecs, et pour chaque erreur la ligne fautive et le message."
+        },
+        "shows": {
+          "heading": "Ce que ce cas montre",
+          "body": "Un petit pipeline d'ingestion : lecture, vérification, normalisation, validation par un service externe, persistance, rapport. Une config par source (le mapper) plutôt qu'un format imposé au client. Échouer tôt quand l'entrée est invalide, signaler sans bloquer quand une donnée est douteuse, et laisser l'humain corriger. Des règles de normalisation testées."
+        }
+      },
+      "seo": {
+        "title": "Stockoss : import en masse de contacts et de lieux depuis Excel (NestJS)",
+        "description": "Étude de cas : deux endpoints NestJS qui importent des centaines de contacts et d'adresses depuis le fichier Excel d'un client, avec normalisation, vérification et rapport ligne par ligne."
       }
     },
     "moodoow-lambda-opta": {

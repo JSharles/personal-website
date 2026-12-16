@@ -8,6 +8,7 @@
 export type CaseSlug =
   | "scaleway-refactorisation"
   | "stockoss-formulaires-serveur"
+  | "stockoss-import-excel"
   | "moodoow-lambda-opta"
   | "moodoow-sports-architecture";
 
@@ -116,6 +117,12 @@ export const CASES: TechnicalCase[] = [
     experienceId: "stockoss",
     sections: ["problem", "built", "result", "next"],
     stack: ["NestJS", "TypeScript", "React Native", "React Query", "Yup", "Jest"],
+  },
+  {
+    slug: "stockoss-import-excel",
+    experienceId: "stockoss",
+    sections: ["problem", "solution", "processing", "shows"],
+    stack: ["NestJS", "TypeScript", "xlsx", "libphonenumber-js", "Google Places API", "Swagger"],
   },
   {
     slug: "moodoow-lambda-opta",
